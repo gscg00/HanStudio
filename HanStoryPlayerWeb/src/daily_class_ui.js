@@ -373,6 +373,7 @@ Object.assign(proto,{
       this.daily={...this.daily,placement:{date:dateKey(),level,scores}};await this.saveDaily();
       return this.renderPlacementResult(scores,level);
     }
+    if(step.kind==='ipa'||step.kind==='ipa-review')return this.finishIpa(step,result);
     if(step.kind==='sounds-review'){
       const score=result.percentage;
       return this.shell(`<section class="dc-checkpoint complete"><span class="dc-check" aria-hidden="true">${ui(score>=80?'star':'replay',{size:28})}</span><span class="dc-eyebrow">REPASO DE SONIDOS</span><h1>${score}%</h1><p>${score>=80?'Los sonidos están firmes.':'Algunos sonidos todavía se confunden: lo que fallaste aparece en la explicación de cada pregunta. Repite el repaso mañana.'}</p><button class="primary" data-jp-route="sounds">Volver a Leer y pronunciar</button></section>`,'Hoy');
@@ -692,7 +693,7 @@ Object.assign(proto,{
   playLine(line,mode='normal'){this.dailySpeaker=line?.speakerKo||'';this.dailyGender=line?.gender||'';return this.playKeyAudio(line.audio,mode,false).finally(()=>{this.dailySpeaker='';this.dailyGender='';});},
   handleClick(event){
     const leave=event.target.closest('[data-jp-action="leave-lesson"]');
-    if(leave&&this.dailyMode){const sounds=this.dailyStep?.origin==='sounds'||this.dailyStep?.kind==='sounds-review';this.dailyMode=false;this.cancelSpeech();this.showToast('Tu avance está guardado.');return sounds?this.navigate('sounds'):this.renderToday();}
+    if(leave&&this.dailyMode){const kind=this.dailyStep?.kind,ipa=kind==='ipa'||kind==='ipa-review',sounds=this.dailyStep?.origin==='sounds'||kind==='sounds-review';this.dailyMode=false;this.cancelSpeech();this.showToast(ipa?'Puedes retomar la lección cuando quieras.':'Tu avance está guardado.');return ipa?this.navigate('ipa'):sounds?this.navigate('sounds'):this.renderToday();}
     const action=event.target.closest('[data-dc-action]');
     if(!action)return original.handleClick.call(this,event);
     const name=action.dataset.dcAction;

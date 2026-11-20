@@ -222,3 +222,42 @@ body:has(.jp-app[data-jp-theme="dark"])>header #account-button{background:#121b2
 /* Cada palabra de una frase se puede tocar para oírla: con espacio para el dedo. */
 .jp-app .jp-word-audio{min-height:40px;padding:.4rem .6rem;color:var(--t-ink)}
 .jp-app .jp-word-audio:hover{background:var(--t-surface-2)}
+
+/* ── Leer la pronunciación (IPA) ───────────────────────────────────────── */
+.jp-app{--t-ipa:"Charis SIL","Doulos SIL","Gentium Plus","Lucida Grande","Segoe UI",system-ui,sans-serif}
+.ipa-entry{display:grid;grid-template-columns:auto 1fr;gap:.4rem 1rem;align-items:center}
+.ipa-entry-mark{grid-row:span 2;display:grid;place-items:center;width:58px;height:58px;border-radius:16px;background:linear-gradient(135deg,var(--lang-a),var(--lang-b));color:#fff;font:600 1.35rem/1 var(--t-ipa)}
+.ipa-entry h2{margin:0 0 .25rem;font-size:1.05rem}
+.ipa-entry p{margin:0;color:var(--t-ink-2);font-size:.92rem;line-height:1.45}
+.ipa-entry .primary{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:.45rem;min-height:48px;margin-top:.5rem}
+.ipa-view .dc-glyph{font-family:var(--t-ipa)}
+.ipa-next{margin:0 0 1rem;color:var(--t-ink-2)}
+.sd-lesson .ipa-symbols{display:block;margin-top:.15rem;font:500 .86rem/1.3 var(--t-ipa);color:var(--t-muted);letter-spacing:.02em}
+.sd-lesson.open:not(.done) .ipa-symbols{color:var(--t-muted)}
+.sd-lesson .sd-dot{font-size:.78rem;font-weight:750}
+.ipa-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;margin:0}
+.ipa-table-head{display:grid;gap:.4rem}
+.ipa-table-head .dc-link{justify-self:start;padding-left:0}
+.ipa-table-head h1{margin:0}
+.ipa-table-head p{margin:0;color:var(--t-ink-2);line-height:1.5}
+.ipa-table-head .ui-icon{vertical-align:-2px}
+.ipa-rows{list-style:none;margin:0;padding:0}
+.ipa-row{display:grid;grid-template-columns:84px 1fr;gap:1rem;padding:.85rem 0;border-bottom:1px solid var(--t-line)}
+.ipa-row:last-child{border-bottom:0}
+.ipa-sym{display:flex;flex-direction:column;align-items:center;gap:.4rem;padding:.6rem .3rem;border-radius:14px;background:var(--t-surface-2);font:600 1.7rem/1.1 var(--t-ipa);color:var(--t-ink);text-align:center}
+.ipa-info b{display:block;font-size:.95rem}
+.ipa-info p{margin:.15rem 0 .45rem;color:var(--t-muted);font-size:.86rem;line-height:1.4}
+.ipa-info ul{list-style:none;margin:0;padding:0;display:grid;gap:.3rem}
+.ipa-info li{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem;font-size:.95rem}
+.ipa-info code{font:500 .95rem var(--t-ipa);color:var(--lang-b);background:none}
+.ipa-info small{color:var(--t-muted)}
+.ipa-play{display:inline-grid;place-items:center;width:40px;height:40px;margin-left:auto;border:1px solid var(--t-line);border-radius:50%;background:var(--t-surface);color:var(--lang-b);cursor:pointer;flex:none}
+.ipa-sym .ipa-play{margin:0}
+.ipa-play.is-playing,.ipa-play[aria-busy="true"]{background:var(--lang-b);color:#fff}
+.ipa-credit-list{margin:0;padding-left:1.1rem;display:grid;gap:.35rem;font-size:.86rem;line-height:1.4;color:var(--t-ink-2)}
+.ipa-credit-list a{color:var(--lang-b)}
+/* Las transcripciones dentro de los ejercicios, con una fuente que tiene todos los símbolos. */
+.jp-app .jp-answer,.jp-app .jp-audio-example strong{font-family:var(--t-font),var(--t-ipa)}
+@media (max-width:420px){.ipa-row{grid-template-columns:64px 1fr;gap:.75rem}.ipa-sym{font-size:1.4rem}.sd-tools{grid-template-columns:1fr}}
+.jp-app[data-jp-theme="dark"] .ipa-sym{background:#ffffff0d}
+.jp-app[data-jp-theme="dark"] .ipa-info code,.jp-app[data-jp-theme="dark"] .ipa-play,.jp-app[data-jp-theme="dark"] .ipa-credit-list a{color:#b8c4ff}

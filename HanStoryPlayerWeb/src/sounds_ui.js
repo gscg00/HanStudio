@@ -51,6 +51,7 @@ Object.assign(proto,{
         <div class="dc-course-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${percent}"><i style="width:${percent}%"></i></div><small class="sd-count">${done} de ${required.length} lecciones</small></header>
       ${finished?`<section class="dc-card sd-today"><h2>Sección terminada</h2><p>Repasa los sonidos de vez en cuando y grábate para comparar: así no se te escapa la pronunciación.</p></section>`:`<section class="dc-card sd-today"><h2>Hoy: ${next.length} lecci${next.length===1?'ón':'ones'}</h2><ol>${next.map(entry=>`<li>${esc(entry.lesson.title||'Lección')}</li>`).join('')}</ol><button class="primary dc-cta" data-sd-lesson="${esc(next[0].lesson.id)}">${done?'Seguir':'Empezar'} ${ui('arrow',{size:18})}</button></section>`}
       <section class="sd-tools"><button data-sd-action="review" ${done?'':'disabled'}>${ui('replay',{size:18})}<span><b>Repasar sonidos</b><small>${REVIEW_ITEMS} preguntas de lo que ya viste</small></span></button><button data-sd-action="record" ${done?'':'disabled'}>${ui('mic',{size:18})}<span><b>Grábate y compara</b><small>Escucha, grábate y oye la diferencia</small></span></button></section>
+      ${this.ipaCard?.()||''}
       ${units.map(unit=>`<section class="sd-unit"><h2>${esc(unit.title)}</h2><ol class="sd-lessons">${entries.filter(entry=>entry.unit===unit).map(row).join('')}</ol></section>`).join('')}
     </section>`,'Hoy');
   },
