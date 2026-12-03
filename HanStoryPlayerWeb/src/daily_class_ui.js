@@ -1,8 +1,8 @@
 // Interfaz de la Clase del día. Se instala sobre JapaneseCourseApp (el motor
 // de todos los cursos guiados) envolviendo unos pocos métodos, para no tocar
 // el flujo de lecciones existente.
-import{JapaneseCourseApp,lessonActivitiesForPresentation,reviewItemsForSession}from'./japanese_course_app.js';
-import{completeGuidedLesson,completeGuidedReview,scoreActivities,touchStudyDate,GUIDED_PASSING_SCORE}from'./guided_course_logic.js';
+import{JapaneseCourseApp,lessonActivitiesForPresentation}from'./japanese_course_app.js';
+import{completeGuidedLesson,completeGuidedReview,reviewSchedule,scoreActivities,touchStudyDate,GUIDED_PASSING_SCORE}from'./guided_course_logic.js';
 import{xpService}from'./xp_service.js';
 import{pickVoice}from'./voices.js';
 import{blockAnimationHTML,syllablesForCard}from'./hangul_blocks.js';
@@ -16,7 +16,7 @@ import{WORD_PACKS}from'./data/word_packs.js';
 import{languageTheme}from'./language_theme.js';
 import{allClassSpecs,basicWords,placementSample,registerComics,unplacedScenes}from'./class_plan.js';
 import{dateKey,placementLevel}from'./daily_class.js';
-import{CLASS_MODULES,LATIN_SCRIPT,STORY_UNITS,nextSoundLesson,planNextLesson,planProgress}from'./class_plan.js';
+import{CLASS_MODULES,LATIN_SCRIPT,READING_UNITS,STORY_UNITS,nextSoundLesson,planNextLesson,planProgress}from'./class_plan.js';
 import{ui,withIcon}from'./ui_icons.js';
 
 // En una conversación, «bonjour» de la lista de palabras se dice «Bonjour».
@@ -60,6 +60,12 @@ Object.assign(proto,{
   reviewLimit(){return studyDose(this.language).reviews;},
   // El repaso guarda una copia de cada ejercicio fallado; si el curso lo corrigió después
   // (o la nube devolvió una copia vieja), se usa siempre la versión actual del curso.
+  // Lo que se falló en «Leer y pronunciar» (letras, sílabas, sonidos) se repasa allí,
+  // en su propio repaso de sonidos; la clase del día solo repasa lo que se usa al hablar.
+  classSrsItems(limit){
+    const fromSounds=item=>READING_UNITS.has(this.findLesson(item.lessonId)?.unit?.id);
+    return reviewSchedule(this.progress).due.filter(item=>!fromSounds(item)).slice(0,Math.max(0,Number(limit||0)));
+  },
   currentActivity(item){
     const lesson=this.findLesson(item.lessonId)?.lesson;
     return lesson?(lesson.activities||[]).find(activity=>activity.id===item.activityId)||null:null;
@@ -303,7 +309,7 @@ Object.assign(proto,{
       return this.runSet(phase,buildOutputCards(entry.output,{seed,language:this.definition.name.toLowerCase()}));
     }
     if(phase.id==='review'){
-      const allowance=this.reviewAllowance(),srs=reviewItemsForSession(this.progress,Math.min(allowance.remaining,8)),old=classReviewItems(this.daily,{limit:this.reviewLimit()}).filter(item=>!entry.items.some(today=>today.target===item.target));
+      const allowance=this.reviewAllowance(),srs=this.classSrsItems(Math.min(allowance.remaining,8)),old=classReviewItems(this.daily,{limit:this.reviewLimit()}).filter(item=>!entry.items.some(today=>today.target===item.target));
       const activities=buildReviewSet(old,srs.map(item=>this.currentActivity(item)).filter(Boolean),this.itemPool(entry,{includeToday:false}),{seed,limit:this.reviewLimit(),harder:this.harderReview(seed)});
       if(!activities.length)return this.finishPhase(phase,null,{skip:true});
       return this.runSet(phase,activities,{srsItems:srs});
@@ -477,7 +483,7 @@ Object.assign(proto,{
     }else if(step===2){
       const index=Math.max(0,Math.min(lines.length-1,this.dailyShadowIndex||0)),line=lines[index],story=stories[line.story];
       const picture=story?`<div class="dc-shadow-scene" aria-hidden="true">${sceneOf(story)}</div>`:hasIllustration(line.meaning)?`<div class="dc-shadow-pic" aria-hidden="true">${illustrationFor(line.meaning)}</div>`:'';
-      body=`<p class="dc-listen-help">Escucha la frase y repítela en voz alta imitando el ritmo y la entonación. No pasa nada si no sale perfecta.</p><div class="dc-shadow" style="--n:${lines.length}"><div class="dc-shadow-count">${index+1} / ${lines.length}</div>${picture}${line.speaker?`<div class="dc-line-speaker">${esc(line.speaker)}</div>`:''}<div class="dc-shadow-ko" lang="${lang}" dir="auto">${esc(spoken(line))}</div>${line.reading?`<div class="dc-line-reading">${esc(line.reading)}</div>`:''}<div class="dc-shadow-es">${esc(spoken(line,line.meaning))}</div><div class="dc-shadow-turn" aria-live="polite"><span>Escucha…</span><div class="dc-shadow-bar"><i></i></div></div></div><div class="dc-listen-actions"><button data-dc-action="shadow-again">${withIcon('replay','Otra vez')}</button><button data-dc-action="shadow-slow">Lento</button>${index<lines.length-1?`<button class="primary" data-dc-action="shadow-next">Siguiente frase ${ui('arrow')}</button>`:script?`<button class="primary" data-dc-action="listen-step" data-dc-step="3">Siguiente ${ui('arrow')}</button>`:`<button class="primary" data-dc-action="listen-finish">Terminar ${ui('check')}</button>`}</div>`;
+      body=`<p class="dc-listen-help">Escucha la frase y repítela en voz alta mientras corre la barra, imitando el ritmo y la entonación. Al terminar pasa sola a la siguiente.</p><div class="dc-shadow" style="--n:${lines.length}"><div class="dc-shadow-count">${index+1} / ${lines.length}</div>${picture}${line.speaker?`<div class="dc-line-speaker">${esc(line.speaker)}</div>`:''}<div class="dc-shadow-ko" lang="${lang}" dir="auto">${esc(spoken(line))}</div>${line.reading?`<div class="dc-line-reading">${esc(line.reading)}</div>`:''}<div class="dc-shadow-es">${esc(spoken(line,line.meaning))}</div><div class="dc-shadow-turn" aria-live="polite"><span>Escucha…</span><div class="dc-shadow-bar"><i></i></div></div></div><div class="dc-listen-actions"><button data-dc-action="shadow-again">${withIcon('replay','Otra vez')}</button><button data-dc-action="shadow-slow">Lento</button>${index<lines.length-1?`<button class="primary" data-dc-action="shadow-next">Siguiente frase ${ui('arrow')}</button>`:script?`<button class="primary" data-dc-action="listen-step" data-dc-step="3">Siguiente ${ui('arrow')}</button>`:`<button class="primary" data-dc-action="listen-finish">Terminar ${ui('check')}</button>`}</div>`;
     }else if(step===3)body=this.roleplayBody(script);
     this.shell(`<section class="dc-listen step-${step}"><header class="dc-listen-top"><button data-dc-action="to-today" aria-label="Salir">${ui('close')}</button><div><strong>${esc(steps[step])}</strong><span>${step+1} de ${steps.length}</span></div></header>${body}</section>`,'Hoy');
     if(step===2)this.shadowLine('normal');
@@ -547,7 +553,11 @@ Object.assign(proto,{
     turn.style.setProperty('--t',`${seconds}s`);
     turn.classList.add('your-turn');turn.querySelector('span').textContent='Tu turno: dilo en voz alta';
     await wait(seconds*1000);
-    if(this.dailyPlayToken===token){turn.classList.remove('your-turn');turn.querySelector('span').textContent='¿Otra vez? O pasa a la siguiente.';}
+    if(this.dailyPlayToken!==token||!turn.isConnected)return;
+    // Al acabar la barra se pasa sola a la siguiente frase; en la última se espera al botón.
+    const index=Math.max(0,this.dailyShadowIndex||0);
+    if(index<state.lines.length-1){this.dailyShadowIndex=index+1;return this.renderListen(state.lines,2);}
+    turn.classList.remove('your-turn');turn.querySelector('span').textContent='Era la última. ¿Otra vez? O sigue.';
   },
 
   // ── Video de repaso: lo del día, estilo distinto cada clase ─────────────
