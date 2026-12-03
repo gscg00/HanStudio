@@ -1,4 +1,4 @@
-const SHELL='hanstory-shell-v245';
+const SHELL='hanstory-shell-v246';
 const GUIDED_COURSE_LANGUAGES=['English','Korean','Russian','Italian','French','German','Chinese','Portuguese','Arabic'];
 const GUIDED_COURSE_UNITS=[
   'reading','survival','essentials','questions','time','vocabulary','reading-bridge','story-bridge',
@@ -29,9 +29,9 @@ const ASSETS=[
   './src/guided_learning_feedback.js',
   './src/guided_retry.js',
   './src/guided_teaching_links.js',
-  './src/daily_class.js','./src/class_plan.js','./src/data/class_rules.js','./src/data/unit_rules.js','./src/data/advanced_classes.js','./src/data/advanced_german.js','./src/data/advanced_french.js','./src/data/advanced_korean.js','./src/data/extra_unit_rules.js','./src/data/word_packs.js','./src/data/output_prompts.js','./src/study_plan.js','./src/data/long_readings.js','./src/data/comics/French.js','./src/data/comics/German.js','./src/data/comics/Korean.js','./src/data/comics/English.js','./src/data/long_readings_de.js','./src/data/long_readings_fr.js','./src/data/long_readings_ko.js','./src/data/advanced_english_b1plus.js','./src/data/advanced_english_b2.js','./src/syllabus.js','./src/daily_class_ui.js','./src/notebook.js','./src/notebook_ui.js','./src/sounds_ui.js','./src/language_theme.js','./src/data/illustrations.js','./assets/daily_class.css','./assets/redesign.css','./assets/theme.css','./src/home_summary.js','./src/profile_ui.js','./src/videos_ui.js','./src/hangul_blocks.js','./src/native_typing.js','./src/typing_logic.js','./src/typing_ui.js','./src/ui_icons.js','./src/kana_anim.js',
+  './src/daily_class.js','./src/class_plan.js','./src/data/class_rules.js','./src/data/unit_rules.js','./src/data/advanced_classes.js','./src/data/advanced_german.js','./src/data/advanced_french.js','./src/data/advanced_korean.js','./src/data/extra_unit_rules.js','./src/data/word_packs.js','./src/data/output_prompts.js','./src/study_plan.js','./src/data/long_readings.js','./src/data/comics/French.js','./src/data/comics/German.js','./src/data/comics/Korean.js','./src/data/comics/English.js','./src/data/long_readings_de.js','./src/data/long_readings_fr.js','./src/data/long_readings_ko.js','./src/data/advanced_english_b1plus.js','./src/data/advanced_english_b2.js','./src/syllabus.js','./src/daily_class_ui.js','./src/notebook.js','./src/notebook_ui.js','./src/sounds_ui.js','./src/ipa_ui.js','./src/ipa_course_logic.js','./src/data/ipa_course.js','./src/language_theme.js','./src/data/illustrations.js','./assets/daily_class.css','./assets/redesign.css','./assets/theme.css','./src/home_summary.js','./src/profile_ui.js','./src/videos_ui.js','./src/hangul_blocks.js','./src/native_typing.js','./src/typing_logic.js','./src/typing_ui.js','./src/ui_icons.js','./src/kana_anim.js',
   './src/daily_game.js','./src/voices.js','./src/daily_game_logic.js','./src/recap/recap_timeline.js','./src/recap/recap_player.js','./src/recap/recap_pace.js','./src/recap/lib/h.js','./src/recap/lib/sound.js','./src/recap/styles/index.js','./src/recap/styles/shared.js','./src/recap/styles/whiteboard.js','./src/recap/styles/kawaii.js','./src/recap/styles/shadow.js','./src/recap/styles/techglow.js','./src/recap/styles/papercraft.js','./src/recap/styles/ukiyoe.js','./src/recap/styles/origami.js','./src/recap/styles/noir.js','./src/recap/styles/halftone.js','./src/recap/styles/claymation.js',
-  './manifest.webmanifest','./library/library.json',
+  './manifest.webmanifest','./library/library.json','./library/ipa/audio.json',
   './library/courses/Korean/units/hangul-foundations.json',
   './library/courses/English/units/reading-foundations.json',
   './library/courses/Russian/units/reading-foundations.json',
@@ -79,7 +79,7 @@ self.addEventListener('fetch',event=>{
   const requestUrl=new URL(event.request.url);
   if(requestUrl.origin!==self.location.origin){event.respondWith(fetch(event.request));return;}
   if(['code','token','access_token','refresh_token','error'].some(key=>requestUrl.searchParams.has(key))||requestUrl.searchParams.has('auth')){event.respondWith(fetch(event.request,{cache:'no-store'}));return;}
-  const guidedCourseAudio=/\/library\/courses\/[^/]+\/audio\//.test(requestUrl.pathname);
+  const guidedCourseAudio=/\/library\/courses\/[^/]+\/audio\/|\/library\/ipa\//.test(requestUrl.pathname);
   const fresh=requestUrl.pathname.endsWith('/library/library.json')||['document','script','style'].includes(event.request.destination)||requestUrl.pathname.endsWith('/manifest.webmanifest');
   if(fresh||guidedCourseAudio){
     event.respondWith(fetch(event.request,{cache:'no-store'}).then(response=>{
