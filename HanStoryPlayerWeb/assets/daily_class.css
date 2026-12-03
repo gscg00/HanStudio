@@ -308,3 +308,20 @@
 @keyframes dg-shake{0%,100%{transform:none}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 @keyframes dg-pulse{50%{box-shadow:0 0 0 14px #ffffff10}}
 @media (prefers-reduced-motion:reduce){.dg-game *{animation:none!important;transition:none!important}}
+
+/* Tarjetas de frases («Fija las frases» y repaso): estilo Anki con autocalificación. */
+.dc-card-face{min-height:12rem;align-content:center;border:1px solid var(--dc-line,var(--t-line));border-radius:var(--t-radius);background:var(--t-surface);padding:1.4rem 1rem;box-shadow:var(--t-shadow-1)}
+.dc-card-es{font-size:clamp(1.15rem,4.6vw,1.5rem);font-weight:700;color:var(--dc-ink,var(--t-ink));line-height:1.35}
+.dc-card-hidden{font-size:1.6rem;letter-spacing:.3em;color:var(--dc-muted,var(--t-muted))}
+.dc-card-face .dc-shadow-ko{font-size:clamp(1.4rem,6vw,2.1rem);line-height:1.3}
+.dc-card-leech{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--t-bad);background:var(--t-bad-soft);border-radius:999px;padding:.2rem .6rem}
+.dc-card-streak{margin:0;font-size:.85rem;font-weight:700;color:var(--t-ok)}
+.dc-card-gloss{list-style:none;margin:.2rem 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:.35rem .8rem;font-size:.85rem;color:var(--dc-muted,var(--t-muted))}
+.dc-card-gloss b{color:var(--dc-ink,var(--t-ink))}
+.dc-card-grades{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:.8rem}
+.dc-card-grades button{display:grid;gap:.15rem;justify-items:center;padding:.75rem .4rem;border-radius:14px;min-height:3.6rem}
+.dc-card-grades small{font-size:.7rem;font-weight:500;opacity:.8}
+.dc-card-grades [data-dc-grade="again"] strong{color:var(--t-bad)}
+.dc-card-grades .primary strong,.dc-card-grades .primary small{color:inherit}
+.jp-app[data-jp-theme="dark"] .dc-card-grades button:not(.primary){background:var(--t-surface-2);color:var(--t-ink);border-color:var(--t-line)}
+.jp-app[data-jp-theme="dark"] .dc-card-grades [data-dc-grade="again"] strong{color:#ff9ba0}

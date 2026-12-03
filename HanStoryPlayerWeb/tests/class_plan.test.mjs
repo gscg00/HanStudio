@@ -109,9 +109,9 @@ test('lo nuevo vuelve al día siguiente y cada acierto lo aleja',()=>{
   assert.equal(classReviewItems(state,{now:new Date('2026-01-02T12:00:00')}).length,2);
   state=recordReview(state,{reviewed:['a','b']},new Date('2026-01-02T12:00:00'));
   assert.equal(state.memory.a.box,1);
-  assert.equal(state.memory.a.due,'2026-01-08');
-  assert.equal(REVIEW_INTERVALS[1],6);
-  assert.equal(classReviewItems(state,{now:new Date('2026-01-07T12:00:00')}).length,0);
+  assert.equal(state.memory.a.due,'2026-01-05');
+  assert.equal(REVIEW_INTERVALS[1],3);
+  assert.equal(classReviewItems(state,{now:new Date('2026-01-04T12:00:00')}).length,0);
 });
 
 test('lo que se falla en un repaso vuelve mañana y antes que lo atrasado',()=>{
@@ -352,4 +352,26 @@ test('«Leer y pronunciar»: orden, bloqueo y repasos que esperan a lo que repas
   list=soundLessons(units,['l1','l2']);
   assert.deepEqual(list.map(entry=>entry.open),[true,true,true,true]);
   assert.deepEqual(soundsPending(units,['l1','l2']).map(entry=>entry.lesson.id),['l3']);
+});
+
+test('cada clase enseña al menos 5 frases, sin repetir las ya enseñadas',async()=>{
+  const{withDailySentences,isSentence,MIN_SENTENCES,MAX_SENTENCES,A1_BOOKS,BOOK_PATH:PATH}=await import('../src/study_plan.js');
+  const line=(target,meaning)=>({target,meaning,audio:target});
+  const state={classes:[{items:[line('Je suis là.','Estoy aquí.')]}]};
+  const own=[line('le pain','el pan'),line('Je suis là.','Estoy aquí.'),line('Il fait beau.','Hace buen tiempo.')];
+  const text=[line('Je suis là.','Estoy aquí.'),line('On y va ?','¿Vamos?'),line('Tu viens ce soir ?','¿Vienes esta noche?'),line('Oui, avec plaisir.','Sí, con gusto.'),line('Bonne nuit.','Buenas noches.'),line('À demain !','¡Hasta mañana!')];
+  const items=withDailySentences(state,own,{sources:[text],target:MIN_SENTENCES});
+  assert.equal(items.filter(isSentence).length,MIN_SENTENCES);
+  assert.ok(!items.some(item=>item.target==='Je suis là.'),'una frase ya enseñada no vuelve como nueva');
+  assert.ok(items.some(item=>item.target==='le pain'),'las palabras de la clase se quedan');
+  assert.equal(new Set(items.map(item=>item.target)).size,items.length);
+  assert.ok(withDailySentences({classes:[]},[],{sources:[Array.from({length:30},(_,i)=>line(`Phrase numéro ${i}.`,`Frase ${i}.`))],target:50}).length<=MAX_SENTENCES);
+  for(const code of A1_BOOKS)assert.ok(Object.values(PATH).some(list=>list[0]===code),`${code} debe ser el primer libro de su idioma`);
+});
+
+test('el curso dura entre 9 y 10 meses',()=>{
+  for(const language of['French','German','Korean']){
+    const ordered=load(language),units=new Map(ordered.map(unit=>[unit.id,unit])),days=allClassSpecs(units,{language}).length;
+    assert.ok(days>=270&&days<=COURSE_DAYS,`${language}: ${days} días`);
+  }
 });
