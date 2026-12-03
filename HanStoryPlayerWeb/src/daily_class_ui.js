@@ -11,10 +11,11 @@ import{illustrationFor,hasIllustration,sceneFor,sceneSvg}from'./data/illustratio
 import{recognizeGuidedSpeech,speechRecognitionSupport}from'./guided_speech_recognition.js';
 import{evaluateGuidedAnswer}from'./guided_course_answers.js';
 import{DAILY_PHASES,advanceLearnIndex,estimatedMinutes,EXAM_PASS,buildClassClose,buildClassPractice,buildCloseSet,buildExamSet,buildComicAnalysis,buildLearnSet,buildOutputCards,buildReadingChecks,buildRecapRules,buildTextChecks,buildWordChecks,buildReviewSet,buildSentence,classReviewItems,recordReview,roleplayScript,typedRecall,completePhase,createDailyClass,currentClass,dailyStateId,dailyStatus,markExtraStudy,normalizeDailyState,previousClass,shuffle}from'./daily_class.js';
-import{BOOK_PATH,bookLessons,dailyWords,deepLines,nextStory,outputPrompts,recycledLines,studyDose}from'./study_plan.js';
+import{A1_BOOKS,BOOK_PATH,MIN_SENTENCES,bookLessons,dailyWords,deepLines,isSentence,longReadingLines,nextStory,outputPrompts,recycledLines,shortLines,studyDose,withDailySentences}from'./study_plan.js';
+import{FIX_MINUTES,applyDeck,createDeck,currentCard,deckFinished,deckResult,deckTimedOut,gradeCard,isLeech,knownGlosses,tickDeck}from'./sentence_cards.js';
 import{WORD_PACKS}from'./data/word_packs.js';
 import{languageTheme}from'./language_theme.js';
-import{allClassSpecs,basicWords,placementSample,registerComics,unplacedScenes}from'./class_plan.js';
+import{allClassSpecs,basicWords,placementSample,registerComics,sentenceReserve,unplacedScenes}from'./class_plan.js';
 import{dateKey,placementLevel}from'./daily_class.js';
 import{CLASS_MODULES,LATIN_SCRIPT,READING_UNITS,STORY_UNITS,nextSoundLesson,planNextLesson,planProgress}from'./class_plan.js';
 import{ui,withIcon}from'./ui_icons.js';
@@ -110,9 +111,9 @@ Object.assign(proto,{
   // Lo que completa la clase hasta la dosis del idioma. La prueba de nivel va sola.
   async studyBlocks(stage,level){
     if(stage==='exam')return{};
-    // Los libros empiezan en A2: en A1 sus frases son demasiado difíciles (B1 el primer día).
-    // Mientras tanto la lectura repite frases ya aprendidas en clases anteriores.
-    const number=this.daily.classes.length,dose=studyDose(this.language),lesson=level==='A1'?null:await this.nextBookLesson(),lines=lesson?.lines||recycledLines(this.daily,{seed:number});
+    // En A1 solo entran los libros escritos para A1 (A1_BOOKS); los demás tienen frases
+    // de B1 desde el primer día. Sin libro, la lectura repite frases de clases anteriores.
+    const number=this.daily.classes.length,dose=studyDose(this.language),next=await this.nextBookLesson(),lesson=level!=='A1'||A1_BOOKS.has(next?.code)?next:null,lines=lesson?.lines||recycledLines(this.daily,{seed:number});
     const book=lines.length?{code:lesson?.code||'',title:lesson?`${lesson.title} · ${lesson.number}`:'Escucha otra vez',lines}:null;
     const words=dailyWords(this.daily,{bookWords:lesson?.words||[],basics:basicWords(this.units,this.language),pack:WORD_PACKS[this.language]||[],limit:dose.words});
     return{book,words,real:level==='A1'?null:this.nextRealPhrases(),deep:deepLines(this.daily),longread:nextStory(this.daily,this.language,level),output:outputPrompts(level,number)};
@@ -159,7 +160,14 @@ Object.assign(proto,{
     const stories=await this.loadClassStories(),plan=planNextLesson(this.orderedUnits(),{language:this.language,completedLessons:this.progress.completedLessons,state:this.daily,stories});
     if(!plan)return currentClass(this.daily);
     if(plan.mode==='reading')this.daily=createDailyClass(this.daily,{lessons:plan.lessons,items:[],meta:{plan:PLAN_VERSION,kind:'reading',title:'Aprende a leer'}});
-    else{const{id:classId,title,goal,module,level,items,lines,story,replies,rule,task,production,stage,rules,questions,drills,write,comic}=plan.class;const blocks=await this.studyBlocks(stage,level);this.daily=createDailyClass(this.daily,{lessons:plan.lessons,items,meta:{plan:PLAN_VERSION,kind:'class',...blocks,classId,title,goal,module,level,lines,story,replies,rule,task,production,stage,rules,questions,drills,write,comic}});}
+    else{
+      const{id:classId,title,goal,module,level,lines,story,replies,rule,task,production,stage,rules,questions,drills,write,comic}=plan.class,blocks=await this.studyBlocks(stage,level);
+      // Cada clase enseña al menos 5 frases: las suyas y, si faltan, las del texto del día.
+      // En A1 la reserva de frases sencillas es corta: se reparte a 5 por clase.
+      const a1=level==='A1',reserve=a1?[...sentenceReserve(this.units),...shortLines(this.bookCache?.[BOOK_PATH[this.language]?.[0]])]:longReadingLines(this.language);
+      const items=stage?plan.class.items:withDailySentences(this.daily,plan.class.items,{sources:[lines,blocks.book?.code?blocks.book.lines:[],blocks.longread?.lines||[],reserve],target:a1?MIN_SENTENCES:studyDose(this.language).sentences});
+      this.daily=createDailyClass(this.daily,{lessons:plan.lessons,items,meta:{plan:PLAN_VERSION,kind:'class',...blocks,classId,title,goal,module,level,lines,story,replies,rule,task,production,stage,rules,questions,drills,write,comic}});
+    }
     this.registerBookAudio(currentClass(this.daily));
     await this.saveDaily();
     return currentClass(this.daily);
@@ -188,6 +196,7 @@ Object.assign(proto,{
     if(entry.book)details.reading=`${entry.book.lines.length} frases de «${entry.book.title}»`;
     if(entry.words?.length)details.words=`${entry.words.length} palabras nuevas`;
     if(entry.output)details.output='Un texto corto y unos minutos hablando';
+    const fixing=this.fixItems(entry).length;if(fixing)details.fix=`${fixing} frases de hoy, de memoria, hasta que salgan`;
     if(entry.write)details.close='Responde y escribe un texto corto';
     if(entry.drills?.length)details.practice='Comprueba el texto y aplica la regla';
     const shown=this.classSteps(entry),minutes=estimatedMinutes(entry,review.length);
@@ -199,7 +208,7 @@ Object.assign(proto,{
     const nodes=second.length?`<section class="dc-plan-group"><h2>La clase</h2><ol class="dc-steps">${first.map((phase,index)=>node(phase,index)).join('')}</ol></section><section class="dc-plan-group"><h2>Para afianzar</h2><ol class="dc-steps">${second.map((phase,index)=>node(phase,first.length+index)).join('')}</ol></section>`:`<ol class="dc-steps">${first.map((phase,index)=>node(phase,index)).join('')}</ol>`;
     const chips=(items,cls='')=>items.map((item,index)=>`<span class="dc-chip ${cls}" style="--i:${index}" lang="${esc(this.definition.htmlLang)}" dir="auto">${hasIllustration(item.meaning)?`<i aria-hidden="true">${illustrationFor(item.meaning)}</i>`:''}${esc(item.target)}<em>${esc(item.meaning)}</em></span>`).join('');
     const sound=nextSoundLesson(this.orderedUnits(),{language:this.language,completedLessons:this.progress.completedLessons});
-    const started=entry.phaseIndex>0||entry.learnIndex>0||Boolean(entry.resume);
+    const started=entry.phaseIndex>0||entry.learnIndex>0||Boolean(entry.resume||entry.reviewDeck||entry.fixDeck);
     const action=done?'':`<div class="dc-dock"><button class="primary dc-cta" data-dc-action="start-phase" data-dc-phase="${esc(next?.id)}">${reading?`${started?'Seguir':'Empezar'} la lectura`:started?`Seguir: ${esc(next?.title||'')}`:'Empezar la clase'} ${ui('arrow')}</button><small>Puedes parar cuando quieras: se guarda dónde ibas</small></div>`;
     const doneBlock=done?`<section class="dc-done"><div class="dc-done-burst" aria-hidden="true">${'<i></i>'.repeat(12)}</div><h2>${reading?'Lectura completada':entry.retake?'Prueba no superada':`Clase ${entry.number} completada`}</h2><p>${entry.retake?'Repasa lo que fallaste; mañana vuelves a intentar la prueba.':`${entry.goal?`Ya puedes ${esc(entry.goal)} `:''}Por hoy es suficiente. Mañana hay otra clase.`}</p><details class="dc-extra"><summary>¿Quieres seguir un poco más?</summary>${entry.items.length?`<button data-dc-action="recap">${withIcon('video','Video de repaso de hoy')}</button><button data-dg-action="start">${withIcon('game','Minijuego: imagen, sonido y palabra')}</button><button data-dc-action="replay-listen">${withIcon('sound','Volver a escuchar lo de hoy')}</button>`:''}<button data-dc-action="free-practice">${withIcon('pencil','Práctica libre con todo lo visto')}</button>${sound?`<button data-jp-route="sounds">${withIcon('music','Leer y pronunciar')}</button>`:''}<button class="dc-advance" data-dc-action="advance">Hacer la siguiente clase ahora</button></details></section>`:'';
     this.shell(`<section class="dc-today ${done?'is-done':''}">${this.sectionSwitch('today')}
@@ -259,7 +268,7 @@ Object.assign(proto,{
     if(entry.kind==='reading')return[];
     const review=entry.phasesDone.includes('review')||classReviewItems(this.daily,{limit:this.reviewLimit()}).some(item=>!entry.items.some(today=>today.target===item.target));
     if(entry.stage==='exam')return DAILY_PHASES.filter(phase=>phase.id==='practice');
-    return DAILY_PHASES.filter(phase=>(phase.id!=='review'||review)&&(phase.id!=='listen'||entry.items.length)&&(entry.stage!=='recap'||phase.id!=='learn'||entry.rules?.length)&&(phase.id!=='reading'||entry.book)&&(phase.id!=='words'||entry.words?.length)&&(phase.id!=='output'||entry.output)&&(phase.id!=='deep'||entry.deep?.length)&&(phase.id!=='story'||entry.longread)&&(phase.id!=='real'||entry.real));
+    return DAILY_PHASES.filter(phase=>(phase.id!=='review'||review)&&(phase.id!=='listen'||entry.items.length)&&(entry.stage!=='recap'||phase.id!=='learn'||entry.rules?.length)&&(phase.id!=='reading'||entry.book)&&(phase.id!=='words'||entry.words?.length)&&(phase.id!=='output'||entry.output)&&(phase.id!=='deep'||entry.deep?.length)&&(phase.id!=='story'||entry.longread)&&(phase.id!=='real'||entry.real)&&(phase.id!=='fix'||this.fixItems(entry).length));
   },
 
   async startPhase(phaseId){
@@ -308,9 +317,17 @@ Object.assign(proto,{
       if(!entry.output)return this.finishPhase(phase,null,{skip:true});
       return this.runSet(phase,buildOutputCards(entry.output,{seed,language:this.definition.name.toLowerCase()}));
     }
+    if(phase.id==='fix'){
+      const items=this.fixItems(entry);
+      if(!items.length)return this.finishPhase(phase,null,{skip:true});
+      return this.startDeck('fixDeck',items,phase,{seed});
+    }
     if(phase.id==='review'){
+      // Las frases se repasan con tarjetas (decirlas de memoria); las palabras, con ejercicios rápidos.
       const allowance=this.reviewAllowance(),srs=this.classSrsItems(Math.min(allowance.remaining,8)),old=classReviewItems(this.daily,{limit:this.reviewLimit()}).filter(item=>!entry.items.some(today=>today.target===item.target));
-      const activities=buildReviewSet(old,srs.map(item=>this.currentActivity(item)).filter(Boolean),this.itemPool(entry,{includeToday:false}),{seed,limit:this.reviewLimit(),harder:this.harderReview(seed)});
+      const sentences=old.filter(isSentence),words=old.filter(item=>!isSentence(item));
+      const activities=buildReviewSet(words,srs.map(item=>this.currentActivity(item)).filter(Boolean),this.itemPool(entry,{includeToday:false}),{seed,limit:this.reviewLimit(),harder:this.harderReview(seed)});
+      if(entry.reviewDeck||sentences.length){this.dailyAfterDeck={activities,srs};return this.startDeck('reviewDeck',sentences,phase,{seed});}
       if(!activities.length)return this.finishPhase(phase,null,{skip:true});
       return this.runSet(phase,activities,{srsItems:srs});
     }
@@ -326,7 +343,10 @@ Object.assign(proto,{
       return this.runLesson(current);
     }
     if(phase.id==='practice'){
-      const activities=[...buildTextChecks(entry,seed),...buildClassPractice(entry.items,pool,{seed,language:this.language})];
+      // Control semanal: 5 frases de la semana sin opciones. Comprueba que los «Bien» de las
+      // tarjetas eran de verdad; lo que falle vuelve al repaso de mañana.
+      const control=entry.stage==='recap'?shuffle(entry.items.filter(isSentence),`${seed}-control`).map(item=>typingName&&[...item.target].length<=45?typedRecall(item,`${seed}-control`,typingName):buildSentence(item,`${seed}-control`,this.language)).filter(Boolean).slice(0,5).map(activity=>({...activity,prompt:`Control semanal · ${activity.prompt}`})):[];
+      const activities=[...control,...buildTextChecks(entry,seed),...buildClassPractice(entry.items,pool,{seed,language:this.language})];
       if(!activities.length)return this.finishPhase(phase,null,{skip:true});
       return this.runSet(phase,activities);
     }
@@ -463,6 +483,56 @@ Object.assign(proto,{
   },
 
   // ── Fase de escucha (Assimil) ──────────────────────────────────────────
+  // ── Tarjetas de frases (estilo Anki) ─────────────────────────────────
+  fixItems(entry){return entry?.stage||entry?.kind==='reading'?[]:(entry?.items||[]).filter(isSentence).slice(0,12);},
+  knownWordMap(){
+    const map=new Map();
+    for(const entry of this.daily.classes)for(const item of[...(entry.items||[]),...(entry.words||[])]){
+      const key=String(item.target).toLowerCase().replace(/^(le|la|les|l'|l’|der|die|das|the|to|un|une|ein|eine) /,'').replace(/[.,;:!?¿¡…«»"]/g,'').trim();
+      if(key&&!/\s/.test(key)&&!map.has(key))map.set(key,item);
+    }
+    return map;
+  },
+  async startDeck(key,items,phase,{seed}){
+    const entry=currentClass(this.daily);
+    entry[key]??=createDeck(items,{mode:key==='fixDeck'?'fix':'review',seed,memory:this.daily.memory||{}});
+    entry[key]=tickDeck({...entry[key],lastAt:new Date().toISOString()});
+    this.dailyMode=false;this.dailyDeck={key,phase};
+    await this.saveDaily();
+    if(deckFinished(entry[key]))return this.finishDeck();
+    return this.renderDeck();
+  },
+  renderDeck(){
+    const entry=currentClass(this.daily),{key}=this.dailyDeck,deck=entry[key],card=currentCard(deck);
+    if(!card)return this.finishDeck();
+    const fix=deck.mode==='fix',lang=esc(this.definition.htmlLang),total=deck.cards.length,done=deck.cards.filter(item=>item.done).length,leech=isLeech(card);
+    const glosses=deck.revealed&&leech?knownGlosses(card.target,this.knownWordMap(),this.language):[];
+    const help=fix?'Lee la frase en español y dila en voz alta, entera y sin mirar. Luego compruébala y sé honesto: «Bien» solo si te salió entera.':'¿La recuerdas? Dila en voz alta, entera, antes de mirar.';
+    const face=`<div class="dc-shadow dc-card-face">${leech?'<span class="dc-card-leech">Se te resiste</span>':''}<div class="dc-card-es">${esc(card.meaning)}</div>${deck.revealed?`<div class="dc-shadow-ko" lang="${lang}" dir="auto">${esc(card.target)}</div>${card.reading?`<div class="dc-line-reading">${esc(card.reading)}</div>`:''}${glosses.length?`<ul class="dc-card-gloss">${glosses.map(item=>`<li><b lang="${lang}">${esc(item.target)}</b> ${esc(item.meaning)}</li>`).join('')}</ul>`:''}`:'<div class="dc-card-hidden" aria-hidden="true">· · ·</div>'}${fix&&card.streak?'<p class="dc-card-streak">Ya te salió bien una vez: una más y queda fijada.</p>':''}</div>`;
+    const actions=deck.revealed?`<div class="dc-listen-actions"><button data-dc-action="card-play">${withIcon('sound','Oír')}</button><button data-dc-action="card-slow">Lento</button></div><div class="dc-card-grades"><button data-dc-action="card-grade" data-dc-grade="again"><strong>Otra vez</strong><small>No me salió</small></button><button data-dc-action="card-grade" data-dc-grade="hard"><strong>Casi</strong><small>Con dudas o un error</small></button><button class="primary" data-dc-action="card-grade" data-dc-grade="good"><strong>Bien</strong><small>Entera, sin mirar</small></button></div>`:`<div class="dc-listen-actions"><button class="primary" data-dc-action="card-show">Ver la frase ${ui('arrow')}</button></div>`;
+    this.shell(`<section class="dc-listen dc-cards"><header class="dc-listen-top"><button data-dc-action="to-today" aria-label="Salir">${ui('close')}</button><div><strong>${fix?'Fija las frases':'Repaso de frases'}</strong><span>${fix?`${done} de ${total} fijadas`:`${done} de ${total}`}</span></div></header><p class="dc-listen-help">${help}</p>${face}${actions}</section>`,'Hoy');
+  },
+  async gradeDeck(grade){
+    const entry=currentClass(this.daily),{key}=this.dailyDeck;
+    entry[key]=gradeCard(tickDeck(entry[key]),grade);
+    await this.saveDaily();
+    if(deckFinished(entry[key])||deckTimedOut(entry[key]))return this.finishDeck();
+    return this.renderDeck();
+  },
+  async finishDeck(){
+    const entry=currentClass(this.daily),{key,phase}=this.dailyDeck,deck=entry[key],result=deckResult(deck),left=deck.cards.filter(card=>!card.done).length;
+    this.daily=applyDeck(this.daily,deck);
+    const current=currentClass(this.daily);delete current[key];this.dailyDeck=null;
+    await this.saveDaily();
+    if(deck.mode==='review'){
+      const after=this.dailyAfterDeck;this.dailyAfterDeck=null;
+      if(after?.activities?.length)return this.runSet(phase,after.activities,{srsItems:after.srs});
+      return this.finishPhase(phase,result);
+    }
+    const note=left?`Se acabaron los ${FIX_MINUTES} minutos. ${left===1?'La frase que faltó vuelve':`Las ${left} frases que faltaron vuelven`} mañana, las primeras del repaso.`:'Todas las frases de hoy quedaron fijadas. Mañana vuelven en el repaso.';
+    return this.finishPhase(phase,result,{note});
+  },
+
   renderListen(lines,step,{phase=null}={}){
     this.stopPlayback?.();
     const same=this.dailyListen?.lines===lines;
@@ -723,6 +793,9 @@ Object.assign(proto,{
     if(name==='role-show'){this.dailyRoleShown=true;return this.renderRole();}
     if(name==='role-again'){const script=roleplayScript(this.dailyListen.lines);return this.playLine(script.turns[this.dailyRoleIndex||0].line);}
     if(name==='role-next'){this.dailyRoleIndex=(this.dailyRoleIndex||0)+1;this.dailyRoleShown=false;this.dailyRoleSaid=null;return this.renderRole();}
+    if(name==='card-show'){const entry=currentClass(this.daily),{key}=this.dailyDeck||{};if(!entry?.[key])return this.renderToday();entry[key]={...entry[key],revealed:true};this.renderDeck();return this.playLine(currentCard(entry[key]));}
+    if(name==='card-play'||name==='card-slow'){const entry=currentClass(this.daily),card=currentCard(entry?.[this.dailyDeck?.key]);return card&&this.playLine(card,name==='card-slow'?'slow':'normal');}
+    if(name==='card-grade')return this.gradeDeck(action.dataset.dcGrade);
     if(name==='keep-review')return this.startKeepReview();
     if(name==='placement')return this.startPlacement();
     if(name==='free-practice')return this.startFreePractice();

@@ -57,6 +57,7 @@ export const DAILY_PHASES=Object.freeze([
   {id:'words',title:'Vocabulario',short:'Vocabulario',minutes:12,icon:'＋',description:'Palabras nuevas que volverán en tus repasos.'},
   {id:'deep',title:'Escucha profunda',short:'Escucha',minutes:15,icon:'♫',description:'Vuelve a oír los textos de esta semana, primero sin mirar y luego repitiendo.'},
   {id:'output',title:'Escribe y habla',short:'Producción',minutes:15,icon:'✍',description:'Sin ayuda: primero escribes y luego hablas en voz alta.'},
+  {id:'fix',title:'Fija las frases',short:'Fijar',minutes:12,icon:'◎',description:'Las frases de hoy, de memoria: cada una sale cuando la dices bien dos veces seguidas.'},
 ]);
 
 export const dailyStateId=slug=>`daily:${slug}:v1`;
@@ -288,7 +289,7 @@ export function listeningLines(todayItems,limit=12){
 // Tiempo real de una clase, redondeado de 5 en 5: se dice antes de empezar para que no haya sorpresas.
 export function estimatedMinutes(entry,reviewCount=0){
   if(entry.stage==='exam')return Math.max(10,Math.round((entry.items?.length||0)*18/300)*5);
-  const items=entry.items?.length||0,lines=entry.lines?.length||items,extra=(entry.questions?.length||0)*25+(entry.drills?.length||0)*40+(entry.write?420:0)+(entry.rules?.length||0)*30+(entry.book?.lines?.length||0)*40+(entry.book?120:0)+(entry.words?.length||0)*40+(entry.output?660:0)+(entry.deep?.length||0)*30+(entry.real?.lines.length||0)*60+(entry.longread?(entry.longread.lines.length*45+(entry.longread.questions?.length||0)*30):0),seconds=Math.min(reviewCount,DAILY_REVIEW_LIMIT)*11+lines*(roleplayScript(entry.lines)?27:22)+(entry.stage?0:items*28)+18*11+(entry.production?240:0)+150+extra;
+  const items=entry.items?.length||0,lines=entry.lines?.length||items,extra=(entry.questions?.length||0)*25+(entry.drills?.length||0)*40+(entry.write?420:0)+(entry.rules?.length||0)*30+(entry.book?.lines?.length||0)*40+(entry.book?120:0)+(entry.words?.length||0)*40+(entry.output?660:0)+(entry.deep?.length||0)*30+(entry.real?.lines.length||0)*60+(entry.longread?(entry.longread.lines.length*45+(entry.longread.questions?.length||0)*30):0),seconds=Math.min(reviewCount,DAILY_REVIEW_LIMIT)*11+lines*(roleplayScript(entry.lines)?27:22)+(entry.stage?0:items*28)+18*11+(entry.production?240:0)+150+extra+(entry.stage?0:(entry.items||[]).filter(item=>/\s/.test(String(item.target))).length*45);
   return Math.max(10,Math.round(seconds/300)*5);
 }
 
@@ -298,7 +299,8 @@ export const daysBetween=(a,b)=>Math.round((new Date(b)-new Date(a))/DAY);
 // Memoria de cada palabra: cuanto mejor la recuerdas, más tarda en volver. Lo nuevo vuelve al
 // día siguiente. Lo fallado vuelve mañana y por delante de todo; lo atrasado no se pierde,
 // espera su turno por orden de antigüedad. Va por días reales: saltarte días no rompe nada.
-export const REVIEW_INTERVALS=Object.freeze([1,6,21,60,150]);
+// Más graduales al principio: una frase recién aprendida no aguanta 6 días sin verla.
+export const REVIEW_INTERVALS=Object.freeze([1,3,7,16,35,90]);
 const addDays=(key,days)=>{const date=new Date(`${key}T12:00:00`);date.setDate(date.getDate()+days);return dateKey(date);};
 
 export function classReviewItems(state,{limit=DAILY_REVIEW_LIMIT,now=new Date()}={}){

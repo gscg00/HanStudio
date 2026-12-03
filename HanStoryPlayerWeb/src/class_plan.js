@@ -93,11 +93,13 @@ export function unitInventory(unit){
 }
 
 // ── De lo diseñado a mano al B1 ───────────────────────────────────────
-// El curso entero cabe en COURSE_DAYS clases. Cada elemento se enseña una sola vez:
-// las unidades de A2 y B1 reutilizan frases de otras, y esas ya no cuentan como nuevas.
-export const COURSE_DAYS=180;
+// El curso entero cabe en COURSE_DAYS clases: unos 9–10 meses a una clase por día.
+// Cada elemento se enseña una sola vez: las unidades de A2 y B1 reutilizan frases de
+// otras, y esas ya no cuentan como nuevas. Las clases de 5 elementos reparten el material
+// en ~285 días; las frases que faltan hasta la dosis diaria salen del texto del día.
+export const COURSE_DAYS=300;
 // Clases más llenas solo cuando no hay otra forma de que todo quepa (idiomas con escenas de cómic).
-const MIN_ITEMS=6,MAX_ITEMS=16;
+const MIN_ITEMS=5,MAX_ITEMS=16;
 // Cada semana son seis clases nuevas y una de repaso; cada nivel cierra con una prueba.
 export const WEEK_CLASSES=6;
 const RECAP_ITEMS=14,EXAM_ITEMS=30;
@@ -125,6 +127,13 @@ const inventoryOf=(units,id)=>units.has(id)?unitInventory(units.get(id)).filter(
 // Al final de estas listas hay formas sueltas sacadas de textos (kommst, Lina, Und): no son vocabulario.
 const VOCABULARY_END={German:417,French:431};
 const wordInventory=(units,id,language)=>{const list=unitInventory(units.get(id)||{}).slice(0,id==='vocabulary'?VOCABULARY_END[language]??Infinity:Infinity);return list.filter(item=>usableItem(item)&&(item.glossed||id!=='vocabulary'));};
+// Reserva de frases para A1, cuando el texto del día no llega a la dosis: las frases
+// graduadas y, después, las más sencillas de A2. Cuando llegue su clase ya estarán
+// aprendidas: van al repaso y esa clase toma frases nuevas de su lectura.
+export const sentenceReserve=units=>{
+  const seen=new Set();
+  return[...SENTENCE_UNITS,...PLAN_UNITS.filter(id=>id.startsWith('a2'))].flatMap(id=>inventoryOf(units,id)).filter(item=>isSentenceItem(item)&&!seen.has(item.target)&&seen.add(item.target));
+};
 // Las palabras básicas del curso (pronombres, verbos y cosas de todos los días), en su orden:
 // el bloque de vocabulario las adelanta antes de pasar a la lista de frecuencia avanzada.
 export const basicWords=(units,language)=>wordInventory(units,'vocabulary',language);
