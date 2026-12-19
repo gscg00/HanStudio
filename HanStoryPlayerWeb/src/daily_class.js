@@ -312,6 +312,11 @@ export function classReviewItems(state,{limit=DAILY_REVIEW_LIMIT,now=new Date()}
       if(memory.due<=today&&!due.has(item.target))due.set(item.target,{item,memory});
     }
   }
+  // Las palabras guardadas en la Biblioteca entran al repaso desde el día siguiente («from»).
+  for(const item of state?.library||[]){
+    const memory=state.memory?.[item.target]||{box:0,due:addDays(item.from||item.saved,1)};
+    if(memory.due<=today&&!due.has(item.target))due.set(item.target,{item:{...item,library:true},memory});
+  }
   return[...due.values()].sort((a,b)=>Number(Boolean(b.memory.failed))-Number(Boolean(a.memory.failed))||a.memory.due.localeCompare(b.memory.due)).slice(0,limit).map(({item,memory})=>({...item,box:memory.box}));
 }
 
