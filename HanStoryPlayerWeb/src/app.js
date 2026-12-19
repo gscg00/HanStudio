@@ -17,6 +17,7 @@ import './native_typing.js';
 import './typing_ui.js';
 import './sounds_ui.js';
 import './ipa_ui.js';
+import './reader_ui.js';
 import {languageTheme,themeStyle} from './language_theme.js';
 import {studyDose} from './study_plan.js';
 const $=s=>document.querySelector(s), base=new URL('.',location.href), state={catalog:[],library:[],manifests:new Map(),book:null,tracks:[],index:0,tab:'online',language:null,mode:null,topicIndex:null,topic:null,initialized:false,currentLesson:null,inlineIndex:null,japaneseAudio:{}}; const audio=$('#audio'),inlineAudio=new Audio(),courseAudio=new Audio();

@@ -1,3 +1,4 @@
+import{mergeLibrary}from'./reader_logic.js';
 const unique=items=>[...new Set((items||[]).filter(Boolean))];
 const dateValue=value=>{const stamp=Date.parse(value||'');return Number.isFinite(stamp)?stamp:0;};
 const newer=(a,b)=>dateValue(a?.updatedAt||a?.lastDate||a?.lastStudyDate||a?.lastSeen||a?.completedAt)>=dateValue(b?.updatedAt||b?.lastDate||b?.lastStudyDate||b?.lastSeen||b?.completedAt)?a:b;
@@ -8,7 +9,7 @@ const maxScore=(a={},b={})=>Number(a.percentage??a.score??0)>=Number(b.percentag
 export function mergeDailyState(local={},remote={}){
   const rank=state=>{const entry=state?.classes?.at(-1);return [entry?.number||0,entry?.completedDate?99:(entry?.phasesDone?.length||0)*10+(entry?.learnIndex||0),dateValue(state?.updatedAt)];};
   const a=rank(local),b=rank(remote),ahead=a[0]!==b[0]?(a[0]>b[0]?local:remote):a[1]!==b[1]?(a[1]>b[1]?local:remote):a[2]>=b[2]?local:remote;
-  return {...ahead,extraStudyDates:unique([...(local.extraStudyDates||[]),...(remote.extraStudyDates||[])])};
+  return {...ahead,extraStudyDates:unique([...(local.extraStudyDates||[]),...(remote.extraStudyDates||[])]),library:mergeLibrary(local.library,remote.library)};
 }
 
 // Videos vistos: se juntan los de los dos dispositivos.
