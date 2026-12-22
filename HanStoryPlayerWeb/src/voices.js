@@ -14,7 +14,7 @@ export function voiceChoices(langCode,{voices,chosen='',basics=2}={}){
   const all=voicesFor(langCode,voices),good=all.filter(voice=>voiceQuality(voice)>0),basic=all.filter(voice=>!voiceQuality(voice)&&!isNoveltyVoice(voice));
   const wanted=speechLangFor(String(langCode).split('-')[0]).toLowerCase();
   basic.sort((a,b)=>Number(b.lang?.toLowerCase().replace('_','-')===wanted)-Number(a.lang?.toLowerCase().replace('_','-')===wanted));
-  const out=[...good,...basic.slice(0,basics)],extra=all.find(voice=>voice.voiceURI===chosen);
+  const out=[...good,...basic.slice(0,basics)],extra=all.find(voice=>voiceKey(voice,all)===chosen);
   return extra&&!out.includes(extra)?[...out,extra]:out;
 }
 // Las voces de un idioma, de mejor a peor.
@@ -67,4 +67,30 @@ export function speakSafely(utterance,{synth=globalThis.speechSynthesis,wait=200
     synth.cancel();held=again;setTimeout(()=>{if(held===again)synth.speak(again);},80);
   },wait);
   return true;
+}
+
+// En iPhone varias voces pueden llegar con el mismo nombre (y a veces el mismo identificador).
+// Clave única para guardarlas y un nombre que las distinga.
+export function voiceKey(voice,voices=[]){
+  const same=voices.filter(item=>item.voiceURI===voice?.voiceURI);
+  return same.length>1?`${voice.voiceURI}#${same.indexOf(voice)}`:voice?.voiceURI||'';
+}
+const REGION={'fr-FR':'Francia','fr-CA':'Canadá','fr-BE':'Bélgica','fr-CH':'Suiza','de-DE':'Alemania','de-AT':'Austria','de-CH':'Suiza','ru-RU':'Rusia','ko-KR':'Corea','en-US':'EE. UU.','en-GB':'Reino Unido','en-AU':'Australia','en-IE':'Irlanda','en-IN':'India','en-ZA':'Sudáfrica','pt-PT':'Portugal','pt-BR':'Brasil','es-ES':'España','es-MX':'México','it-IT':'Italia','zh-CN':'China','zh-TW':'Taiwán','zh-HK':'Hong Kong','ja-JP':'Japón','ar-SA':'Arabia Saudí'};
+const cleanName=name=>String(name||'').replace(/\s*\((superior|premium|mejorada|enhanced|optimizada)\)/i,'').trim();
+// El nombre real suele venir al final del identificador: «com.apple.voice.premium.fr-FR.Amelie».
+const uriName=uri=>{if(!/^[\w-]+(\.[\w-]+)+$/.test(String(uri||'')))return'';const tail=String(uri||'').split(/[./]/).pop()||'';return tail.replace(/[-_](compact|premium|enhanced|super-compact)$/i,'').replace(/[-_]/g,' ');};
+export function voiceLabel(voice,voices=[]){
+  const name=cleanName(voice.name),lang=voice.lang?.replace('_','-'),quality=voiceQualityLabel(voice);
+  const twins=voices.filter(item=>cleanName(item.name)===name);
+  if(twins.length<2)return`${name} · ${quality}`;
+  const fromUri=uriName(voice.voiceURI);
+  const parts=[name];
+  if(fromUri&&fromUri.toLowerCase()!==name.toLowerCase()&&!/^\d+$/.test(fromUri)&&twins.filter(item=>uriName(item.voiceURI)===fromUri).length<twins.length)parts[0]=fromUri;
+  if(twins.some(item=>item.lang!==voice.lang))parts.push(REGION[lang]||lang);
+  parts.push(quality);
+  let label=parts.join(' · ');
+  // Si aun así se repite, numerarlas.
+  const same=twins.filter(item=>{const a=uriName(item.voiceURI);return(a&&a.toLowerCase()!==name.toLowerCase()?a:name)===parts[0]&&item.lang===voice.lang&&voiceQualityLabel(item)===quality;});
+  if(same.length>1)label+=` · ${same.indexOf(voice)+1}`;
+  return label;
 }

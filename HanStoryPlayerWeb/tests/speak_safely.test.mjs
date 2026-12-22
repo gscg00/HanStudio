@@ -43,3 +43,18 @@ test('no repite si la voz sí empezó o si se pausó', async()=>{
   assert.equal(synth.spoken.length,1);
   assert.equal(synth2.spoken.length,1);
 });
+
+import{voiceKey,voiceLabel}from'../src/voices.js';
+test('voces con el mismo nombre se distinguen y se guardan por separado', ()=>{
+  const v=(name,voiceURI,lang='fr-FR')=>({name,voiceURI,lang});
+  const voices=[v('Thomas','com.apple.voice.compact.fr-FR.Thomas'),v('Thomas','com.apple.voice.premium.fr-FR.Amelie'),v('Thomas','com.apple.voice.enhanced.fr-CA.Nicolas','fr-CA'),v('Thomas','same'),v('Thomas','same')];
+  const labels=voices.map(item=>voiceLabel(item,voices));
+  assert.equal(new Set(labels).size,voices.length,labels.join(' | '));
+  assert.match(labels[1],/Amelie · .*Superior/);
+  assert.match(labels[2],/Nicolas · Canadá · Mejorada/);
+  const keys=voices.map(item=>voiceKey(item,voices));
+  assert.equal(new Set(keys).size,voices.length);
+  const mac=[v('Milena','Milena','ru-RU'),v('Milena (mejorada)','Milena (mejorada)','ru-RU')];
+  assert.deepEqual(mac.map(item=>voiceLabel(item,mac)),['Milena · Básica','Milena · Mejorada']);
+  assert.equal(voiceLabel(v('Milena','x','ru-RU'),[v('Milena','x','ru-RU')]),'Milena · Básica');
+});

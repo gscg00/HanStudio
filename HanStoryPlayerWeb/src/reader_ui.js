@@ -5,7 +5,7 @@
 // La voz es la del sistema: mientras suena se resalta la palabra; al tocar una palabra se
 // pausa y se ve su significado; al tocarla otra vez sigue desde ahí.
 import{JapaneseCourseApp}from'./japanese_course_app.js';
-import{pickVoice,speechLangFor,voicesFor,voiceChoices,voiceQualityLabel,speakSafely,stopSpeech}from'./voices.js';
+import{pickVoice,speechLangFor,voicesFor,voiceChoices,voiceQualityLabel,speakSafely,stopSpeech,voiceKey,voiceLabel}from'./voices.js';
 import{storySentences,storyWordCount,seenWords,saveLibraryWord,removeLibraryWord,isSavedWord,tokenAt,normWord,LIBRARY_PER_DAY,
   tokenStatus,statusClass,setWordStatus,storyStats,vocabularyCounts,undoFinish,markKnown,importedStory,newImport,IMPORT_MAX,
   paginate,pageOf,chapterList,pageNewKeys,KNOWN,IGNORED,READER_LEVELS,LEVEL_NAMES,REREADS,levelLocks,readsOf}from'./reader_logic.js';
@@ -187,17 +187,17 @@ Object.assign(proto,{
 
   // ── Voz ─────────────────────────────────────────────────────────────
   // La voz que elegiste en «Aa»; si no elegiste ninguna, la de mejor calidad (Superior > Mejorada > Básica).
-  rdVoice(){const chosen=this.readerState?.settings?.voices?.[this.rd.code],voices=voicesFor(this.rd.code);return voices.find(voice=>voice.voiceURI===chosen)||pickVoice(this.rd.code,{voices});},
+  rdVoice(voices=voicesFor(this.rd.code)){const chosen=this.readerState?.settings?.voices?.[this.rd.code];return voices.find(voice=>voiceKey(voice,voices)===chosen)||pickVoice(this.rd.code,{voices});},
   rdVoiceOptions(){
     const select=this.root.querySelector('[data-rd-voice]');if(!select)return;
-    const current=this.rdVoice(),voices=voiceChoices(this.rd.code,{chosen:current?.voiceURI});
-    select.innerHTML=voices.length?voices.map(voice=>`<option value="${esc(voice.voiceURI)}" ${voice.voiceURI===current?.voiceURI?'selected':''}>${esc(voice.name.replace(/\s*\((superior|premium|mejorada|enhanced|optimizada)\)/i,""))} · ${voiceQualityLabel(voice)}</option>`).join(''):'<option>No hay voces para este idioma</option>';
+    const all=voicesFor(this.rd.code),current=this.rdVoice(all),voices=voiceChoices(this.rd.code,{voices:all,chosen:current?voiceKey(current,all):''});
+    select.innerHTML=voices.length?voices.map(voice=>`<option value="${esc(voiceKey(voice,all))}" ${voice===current?'selected':''}>${esc(voiceLabel(voice,voices))}</option>`).join(''):'<option>No hay voces para este idioma</option>';
     const best=voicesFor(this.rd.code)[0];
     const note=this.root.querySelector('.rd-voice-note');
-    // En iPhone y iPad las páginas web no reciben las voces descargadas: no prometer que aparecerán.
     const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-    if(note&&ios){note.textContent='En iPhone, el navegador solo deja usar estas voces, no las que descargas en Ajustes. Si no se oye, quita el modo silencio.';return;}
     if(note)note.textContent=!voices.length?'Descarga una voz en Ajustes › Accesibilidad › Contenido leído › Voces.':voiceQualityLabel(best)==='Superior'?'':`La mejor que encuentro es «${voiceQualityLabel(best)}». Si descargas la versión Superior en Ajustes › Accesibilidad › Contenido leído › Voces, aparecerá aquí.`;
+    // En iPhone la voz de las páginas web se calla con el modo silencio.
+    if(note&&ios)note.textContent=`${note.textContent} Si no se oye nada, quita el modo silencio.`.trim();
   },
   rdUtterance(text){
     // Si la voz elegida no suena en este dispositivo, se usa la del idioma.
