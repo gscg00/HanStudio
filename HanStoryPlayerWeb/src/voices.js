@@ -42,3 +42,29 @@ export function pickVoice(langCode,{gender='',seedName='',voices=window.speechSy
   const top=ranked.filter(voice=>voiceQuality(voice)===voiceQuality(ranked[0]));
   return top[[...seedName].reduce((sum,ch)=>sum+ch.codePointAt(0),0)%top.length];
 }
+
+// Hablar sin perder la frase en Safari del iPhone:
+// · speak() justo después de cancel() a veces no suena: se espera un momento;
+// · la voz puede quedarse en pausa al volver de segundo plano: resume();
+// · si la frase no tiene referencia, Safari puede soltarla antes de terminar;
+// · si con la voz elegida no empieza en 2 s, se repite con la voz por defecto del idioma.
+let held=null;
+export function stopSpeech(synth=globalThis.speechSynthesis){held=null;synth?.cancel();}
+export function speakSafely(utterance,{synth=globalThis.speechSynthesis,wait=2000}={}){
+  if(!synth||!utterance)return false;
+  held=utterance;
+  const busy=synth.speaking||synth.pending;
+  if(busy)synth.cancel();
+  let heard=false;const mark=()=>{heard=true;};
+  utterance.addEventListener?.('start',mark);utterance.addEventListener?.('end',mark);utterance.addEventListener?.('error',mark);
+  const go=()=>{if(held!==utterance)return;if(synth.paused)synth.resume();synth.speak(utterance);};
+  if(busy)setTimeout(go,80);else go();
+  if(utterance.voice&&wait)setTimeout(()=>{
+    if(heard||held!==utterance)return;
+    const again=new SpeechSynthesisUtterance(utterance.text);
+    again.lang=utterance.lang;again.rate=utterance.rate;again.pitch=utterance.pitch;
+    for(const name of['onstart','onend','onerror','onboundary']){again[name]=utterance[name];utterance[name]=null;}
+    synth.cancel();held=again;setTimeout(()=>{if(held===again)synth.speak(again);},80);
+  },wait);
+  return true;
+}

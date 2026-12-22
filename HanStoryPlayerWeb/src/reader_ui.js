@@ -5,7 +5,7 @@
 // La voz es la del sistema: mientras suena se resalta la palabra; al tocar una palabra se
 // pausa y se ve su significado; al tocarla otra vez sigue desde ahí.
 import{JapaneseCourseApp}from'./japanese_course_app.js';
-import{pickVoice,speechLangFor,voicesFor,voiceChoices,voiceQualityLabel}from'./voices.js';
+import{pickVoice,speechLangFor,voicesFor,voiceChoices,voiceQualityLabel,speakSafely,stopSpeech}from'./voices.js';
 import{storySentences,storyWordCount,seenWords,saveLibraryWord,removeLibraryWord,isSavedWord,tokenAt,normWord,LIBRARY_PER_DAY,
   tokenStatus,statusClass,setWordStatus,storyStats,vocabularyCounts,undoFinish,markKnown,importedStory,newImport,IMPORT_MAX,
   paginate,pageOf,chapterList,pageNewKeys,KNOWN,IGNORED,READER_LEVELS,LEVEL_NAMES,REREADS,levelLocks,readsOf}from'./reader_logic.js';
@@ -143,7 +143,7 @@ Object.assign(proto,{
       ${chapters}<article class="rd-text"></article><div class="rd-sheet" hidden></div>
       <footer class="rd-player"><div class="rd-progress"><i></i></div><div class="rd-controls"><button data-rd-action="prev" aria-label="Frase anterior">${ui('prev')}</button><button class="rd-play primary" data-rd-action="play" aria-label="Reproducir">${ui('play',{size:26})}</button><button data-rd-action="next" aria-label="Frase siguiente">${ui('next')}</button><button class="rd-speed" data-rd-action="speed" aria-label="Velocidad">${rd.speed}×</button></div></footer></section>`,'Biblioteca');
     this.root.querySelectorAll('[data-rd-setting]').forEach(input=>input.addEventListener('change',()=>this.readerSetting(input.dataset.rdSetting,input.checked)));
-    this.root.querySelector('[data-rd-voice]')?.addEventListener('change',event=>{const playing=rd.playing;this.readerState.settings.voices={...(this.readerState.settings.voices||{}),[rd.code]:event.target.value};this.saveReaderState();if(playing)this.rdSpeak(rd.pos.sentence,rd.pos.char);});
+    this.root.querySelector('[data-rd-voice]')?.addEventListener('change',event=>{const playing=rd.playing;rd.voiceFailed=false;this.readerState.settings.voices={...(this.readerState.settings.voices||{}),[rd.code]:event.target.value};this.saveReaderState();if(playing)this.rdSpeak(rd.pos.sentence,rd.pos.char);});
     this.rdVoiceOptions();
     // Las voces se cargan tarde en algunos navegadores.
     if(window.speechSynthesis&&!this.rdVoicesHooked){this.rdVoicesHooked=true;window.speechSynthesis.addEventListener?.('voiceschanged',()=>{if(this.rd)this.rdVoiceOptions();});}
@@ -194,10 +194,14 @@ Object.assign(proto,{
     select.innerHTML=voices.length?voices.map(voice=>`<option value="${esc(voice.voiceURI)}" ${voice.voiceURI===current?.voiceURI?'selected':''}>${esc(voice.name.replace(/\s*\((superior|premium|mejorada|enhanced|optimizada)\)/i,""))} · ${voiceQualityLabel(voice)}</option>`).join(''):'<option>No hay voces para este idioma</option>';
     const best=voicesFor(this.rd.code)[0];
     const note=this.root.querySelector('.rd-voice-note');
+    // En iPhone y iPad las páginas web no reciben las voces descargadas: no prometer que aparecerán.
+    const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+    if(note&&ios){note.textContent='En iPhone, el navegador solo deja usar estas voces, no las que descargas en Ajustes. Si no se oye, quita el modo silencio.';return;}
     if(note)note.textContent=!voices.length?'Descarga una voz en Ajustes › Accesibilidad › Contenido leído › Voces.':voiceQualityLabel(best)==='Superior'?'':`La mejor que encuentro es «${voiceQualityLabel(best)}». Si descargas la versión Superior en Ajustes › Accesibilidad › Contenido leído › Voces, aparecerá aquí.`;
   },
   rdUtterance(text){
-    const utterance=new SpeechSynthesisUtterance(text),voice=this.rdVoice();
+    // Si la voz elegida no suena en este dispositivo, se usa la del idioma.
+    const utterance=new SpeechSynthesisUtterance(text),voice=this.rd.voiceFailed?null:this.rdVoice();
     utterance.lang=voice?.lang||speechLangFor(this.rd.code);if(voice)utterance.voice=voice;
     utterance.rate=Math.min(2,Math.max(.5,Number(this.ttsRate||1)*this.rd.speed));
     return utterance;
@@ -207,7 +211,6 @@ Object.assign(proto,{
     if(!synth)return this.showToast?.('Este navegador no tiene voz sintetizada.');
     if(index>=rd.sentences.length)return this.rdFinish();
     const sentence=rd.sentences[Math.max(0,index)],version=++rd.version,text=sentence.text.slice(offset);
-    synth.cancel();
     // La voz pasa de página sola al llegar al final de la página.
     const page=pageOf(rd.pages,sentence.index);
     if(page!==rd.page){rd.playing=true;this.rdGoPage(page,{keepPlaying:true,sentence:sentence.index});}
@@ -222,14 +225,15 @@ Object.assign(proto,{
     const started=Date.now();
     utterance.onend=()=>{
       if(version!==rd.version||!rd.playing)return;
+      if(Date.now()-started<150&&text.trim().length>8&&utterance.voice&&!rd.voiceFailed){rd.voiceFailed=true;return this.rdSpeak(sentence.index,offset);}
       if(Date.now()-started<150&&text.trim().length>8){rd.failures=(rd.failures||0)+1;if(rd.failures>=2){rd.playing=false;rd.failures=0;this.rdMark();return this.showToast?.('La voz del dispositivo no está respondiendo. Revisa el volumen o prueba en otro navegador.');}}else rd.failures=0;
       setTimeout(()=>{if(version===rd.version&&rd.playing)this.rdSpeak(sentence.index+1,0);},SENTENCE_GAP);
     };
     utterance.onerror=event=>{if(version!==rd.version||['interrupted','canceled'].includes(event.error))return;rd.playing=false;this.rdMark();};
-    synth.speak(utterance);
+    speakSafely(utterance,{synth});
   },
-  rdPause(){const rd=this.rd;if(!rd)return;rd.version++;rd.playing=false;window.speechSynthesis?.cancel();this.rdMark();this.rdSave();},
-  rdSpeakWord(text){const synth=window.speechSynthesis;if(!synth)return;this.rd.version++;this.rd.playing=false;synth.cancel();synth.speak(this.rdUtterance(text));this.rdMark();},
+  rdPause(){const rd=this.rd;if(!rd)return;rd.version++;rd.playing=false;stopSpeech();this.rdMark();this.rdSave();},
+  rdSpeakWord(text){const synth=window.speechSynthesis;if(!synth)return;this.rd.version++;this.rd.playing=false;speakSafely(this.rdUtterance(text),{synth});this.rdMark();},
 
   // ── Pantalla ────────────────────────────────────────────────────────
   rdMark(){
@@ -308,7 +312,7 @@ Object.assign(proto,{
   },
   // Fin del texto: las azules de la última página pasan a conocidas, como al pasar página.
   rdFinish(){
-    const rd=this.rd;rd.playing=false;rd.version++;window.speechSynthesis?.cancel();
+    const rd=this.rd;rd.playing=false;rd.version++;stopSpeech();
     const keys=this.readerState.settings.autoKnown?pageNewKeys(rd.sentences,rd.pages[rd.page],this.rdCtx()):[];
     if(keys.length)Object.assign(this.readerState,markKnown(this.readerState,keys));
     rd.finished=keys;rd.pos={sentence:rd.pages[rd.page].from,char:0};
