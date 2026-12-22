@@ -1,0 +1,898 @@
+{
+  "id": "muralla-asgard",
+  "lang": "de",
+  "level": "B1",
+  "title": "Die Mauer von Asgard",
+  "titleEs": "La muralla de Asgard",
+  "glossary": {
+    "odin": "Odín (el dios principal, padre de los dioses)",
+    "thor": "Thor (dios del trueno, hijo de Odín)",
+    "loki": "Loki (dios bromista y tramposo)",
+    "asgard": "Asgard (el mundo de los dioses)",
+    "mjölnir": "Mjölnir (el martillo de Thor)",
+    "sleipnir": "Sleipnir (el caballo de ocho patas de Odín)",
+    "freyja": "Freyja (diosa del amor y la belleza)",
+    "der": "el",
+    "die": "la, las, los",
+    "das": "el, lo, eso",
+    "den": "el, los (objeto)",
+    "dem": "el, al",
+    "des": "del",
+    "ein": "un",
+    "eine": "una",
+    "einen": "un (objeto)",
+    "einem": "un, una",
+    "er": "él",
+    "sie": "ella, ellos",
+    "es": "eso, lo",
+    "ich": "yo",
+    "du": "tú",
+    "wir": "nosotros",
+    "ihm": "le, a él",
+    "mir": "me, a mí",
+    "euch": "les, a ustedes",
+    "sein": "su (de él)",
+    "seine": "su, sus (de él)",
+    "seinem": "su (de él)",
+    "mein": "mi",
+    "meine": "mi",
+    "deine": "tu",
+    "alle": "todos",
+    "nichts": "nada",
+    "dieser": "esta",
+    "wer": "quien",
+    "was": "lo que, qué",
+    "und": "y",
+    "aber": "pero",
+    "dass": "que",
+    "wenn": "si, cuando",
+    "als": "que, como",
+    "so": "así, tan",
+    "nur": "solo",
+    "noch": "todavía",
+    "nie": "nunca",
+    "kein": "ningún, no",
+    "keine": "ninguna, no",
+    "da": "entonces",
+    "dann": "luego, entonces",
+    "dazu": "además",
+    "jetzt": "ahora",
+    "plötzlich": "de repente",
+    "sofort": "enseguida",
+    "um": "(parte de «sich umdrehen»: voltearse)",
+    "ohne": "sin",
+    "mit": "con",
+    "zu": "a, con",
+    "nach": "a, hacia",
+    "in": "en, a",
+    "vor": "delante de, ante",
+    "hinter": "detrás de",
+    "durch": "por, a través de",
+    "welt": [
+      "mundo",
+      "die Welt"
+    ],
+    "götter": [
+      "dioses",
+      "der Gott"
+    ],
+    "gott": [
+      "dios",
+      "der Gott"
+    ],
+    "frau": [
+      "mujer, esposa",
+      "die Frau"
+    ],
+    "mann": [
+      "hombre",
+      "der Mann"
+    ],
+    "riese": [
+      "gigante",
+      "der Riese"
+    ],
+    "riesen": [
+      "gigantes",
+      "der Riese"
+    ],
+    "war": [
+      "era, estaba",
+      "sein"
+    ],
+    "waren": [
+      "eran, estaban",
+      "sein"
+    ],
+    "ist": [
+      "es, está",
+      "sein"
+    ],
+    "hatte": [
+      "tenía",
+      "haben"
+    ],
+    "hatten": [
+      "teníamos",
+      "haben"
+    ],
+    "sagte": [
+      "dijo",
+      "sagen"
+    ],
+    "kam": [
+      "llegó, salió",
+      "kommen"
+    ],
+    "sah": [
+      "vio",
+      "sehen"
+    ],
+    "sahen": [
+      "vieron",
+      "sehen"
+    ],
+    "konnte": [
+      "podía, pudo",
+      "können"
+    ],
+    "wurde": [
+      "se puso, se volvió",
+      "werden"
+    ],
+    "bekam": [
+      "recibió, se quedó con",
+      "bekommen"
+    ],
+    "drei": "tres",
+    "svadilfari": "Svadilfari (el caballo del constructor)",
+    "jung": "joven",
+    "starke": "fuerte",
+    "mauer": [
+      "muralla",
+      "die Mauer"
+    ],
+    "angst": [
+      "miedo (Angst vor: miedo a)",
+      "die Angst"
+    ],
+    "eines tages": "un día",
+    "baumeister": [
+      "constructor",
+      "der Baumeister"
+    ],
+    "pferd": [
+      "caballo",
+      "das Pferd"
+    ],
+    "baue": [
+      "construyo",
+      "bauen"
+    ],
+    "hoch": "alta",
+    "stark": "fuerte",
+    "hineinkommt": [
+      "entra",
+      "hineinkommen"
+    ],
+    "schaffe": [
+      "logro, consigo",
+      "schaffen"
+    ],
+    "in einem einzigen winter": "en un solo invierno",
+    "willst": [
+      "quieres",
+      "wollen"
+    ],
+    "dafür": "a cambio, por eso",
+    "fragte": [
+      "preguntó",
+      "fragen"
+    ],
+    "will": [
+      "quiero",
+      "wollen"
+    ],
+    "sonne": [
+      "sol",
+      "die Sonne"
+    ],
+    "mond": [
+      "luna",
+      "der Mond"
+    ],
+    "blass": "pálida",
+    "wollten": [
+      "querían",
+      "wollen"
+    ],
+    "fremden": [
+      "forastero, desconocido",
+      "der Fremde"
+    ],
+    "schon": "ya",
+    "wegschicken": "echar, despedir",
+    "flüsterte": [
+      "susurró",
+      "flüstern"
+    ],
+    "wartet": [
+      "¡esperen!",
+      "warten"
+    ],
+    "sagen ja": "decimos que sí",
+    "bedingungen": [
+      "condiciones",
+      "die Bedingung"
+    ],
+    "erfüllen": "cumplir",
+    "kann": [
+      "puede",
+      "können"
+    ],
+    "muss": [
+      "tiene que",
+      "müssen"
+    ],
+    "am ersten sommertag": "el primer día del verano",
+    "fertig": "lista, terminada",
+    "mensch": [
+      "persona, ser humano",
+      "der Mensch"
+    ],
+    "darf": [
+      "puede (tiene permiso)",
+      "dürfen"
+    ],
+    "helfen": "ayudar",
+    "schafft": [
+      "logra",
+      "schaffen"
+    ],
+    "bekommt": [
+      "recibe, se lleva",
+      "bekommen"
+    ],
+    "haben": [
+      "tenemos",
+      "haben"
+    ],
+    "trotzdem": "de todos modos",
+    "halbe": "media",
+    "fanden die idee gut": "les pareció buena la idea",
+    "natürlich": "claro, por supuesto",
+    "lächelte": [
+      "sonrió",
+      "lächeln"
+    ],
+    "tun": "hacer",
+    "am ersten wintertag": "el primer día del invierno",
+    "begann": [
+      "empezó (beginnen mit: empezar con)",
+      "beginnen"
+    ],
+    "arbeit": [
+      "trabajo",
+      "die Arbeit"
+    ],
+    "am tag": "de día",
+    "baute": [
+      "construía",
+      "bauen"
+    ],
+    "in der nacht": "de noche",
+    "holte": [
+      "traía, iba por",
+      "holen"
+    ],
+    "steine": [
+      "piedras",
+      "der Stein"
+    ],
+    "zog": [
+      "arrastraba, jalaba",
+      "ziehen"
+    ],
+    "felsen": [
+      "rocas",
+      "der Felsen"
+    ],
+    "so groß wie": "tan grandes como",
+    "häuser": [
+      "casas",
+      "das Haus"
+    ],
+    "staunten": [
+      "se asombraron",
+      "staunen"
+    ],
+    "arbeitete": [
+      "trabajaba",
+      "arbeiten"
+    ],
+    "doppelt so viel wie": "el doble que",
+    "jeden tag": "cada día",
+    "höher": "más alta",
+    "stärker": "más fuerte",
+    "tage": [
+      "días",
+      "der Tag"
+    ],
+    "sommer": [
+      "verano",
+      "der Sommer"
+    ],
+    "fast": "casi",
+    "tor": [
+      "puerta (grande), portón",
+      "das Tor"
+    ],
+    "fehlte": [
+      "faltaba",
+      "fehlen"
+    ],
+    "bekamen": [
+      "(Angst bekommen: asustarse)",
+      "bekommen"
+    ],
+    "diese": "esta",
+    "dumme": "tonta",
+    "streng": "con severidad",
+    "drehten sich": [
+      "se voltearon (con «um»)",
+      "sich umdrehen"
+    ],
+    "langsam": "despacio",
+    "wird": [
+      "se volverá",
+      "werden"
+    ],
+    "kalt": "frío",
+    "dunkel": "oscuro",
+    "sagten": [
+      "dijeron",
+      "sagen"
+    ],
+    "gehen": "irse",
+    "schuld": [
+      "culpa",
+      "die Schuld"
+    ],
+    "bist": [
+      "eres",
+      "sein"
+    ],
+    "toter": "muerto",
+    "schluckte": [
+      "tragó saliva",
+      "schlucken"
+    ],
+    "keine panik": "¡sin pánico!",
+    "habe": [
+      "tengo",
+      "haben"
+    ],
+    "plan": [
+      "plan",
+      "der Plan"
+    ],
+    "am abend": "en la tarde",
+    "fuhr": [
+      "fue (en carro)",
+      "fahren"
+    ],
+    "wald": [
+      "bosque",
+      "der Wald"
+    ],
+    "holen": "traer, ir por",
+    "sprang": [
+      "saltó",
+      "springen"
+    ],
+    "schöne": "hermosa",
+    "weiße": "blanca",
+    "stute": [
+      "yegua",
+      "die Stute"
+    ],
+    "zwischen den bäumen": "de entre los árboles",
+    "hervor": "hacia fuera (hervorspringen: salir de un salto)",
+    "wieherte": [
+      "relinchó",
+      "wiehern"
+    ],
+    "riss sich los": [
+      "se soltó de un tirón",
+      "sich losreißen"
+    ],
+    "lief ihr nach": [
+      "corrió tras ella",
+      "nachlaufen"
+    ],
+    "rannte": [
+      "corrió",
+      "rennen"
+    ],
+    "pferden": [
+      "caballos",
+      "das Pferd"
+    ],
+    "her": "(hinter … herrennen: correr detrás de)",
+    "schrie": [
+      "gritó, gritaba",
+      "schreien"
+    ],
+    "liefen": [
+      "corrieron",
+      "laufen"
+    ],
+    "die ganze nacht": "toda la noche",
+    "in der nächsten auch nicht": "en la siguiente tampoco",
+    "nicht mehr": "ya no",
+    "fertig werden": "terminar (a tiempo)",
+    "so wütend": "tan enojado",
+    "gestalt": [
+      "forma, figura",
+      "die Gestalt"
+    ],
+    "gar kein": "ningún, para nada un",
+    "sondern": "sino",
+    "bergriese": [
+      "gigante de las montañas",
+      "der Bergriese"
+    ],
+    "riefen": [
+      "llamaron",
+      "rufen"
+    ],
+    "schlug": [
+      "golpeó (zuschlagen: dar un golpe)",
+      "zuschlagen"
+    ],
+    "einmal": "una vez",
+    "ende": [
+      "fin",
+      "das Ende"
+    ],
+    "einige monate später": "unos meses después",
+    "fohlen": [
+      "potrillo",
+      "das Fohlen"
+    ],
+    "graues": "gris",
+    "mit acht beinen": "de ocho patas",
+    "schenkte": [
+      "regaló",
+      "schenken"
+    ],
+    "hieß": [
+      "se llamaba",
+      "heißen"
+    ],
+    "schnellste": "el más rápido",
+    "aller welten": "de todos los mundos",
+    "wunderbares": "maravilloso",
+    "geschichte": [
+      "historia",
+      "die Geschichte"
+    ],
+    "nie gern sprach": "nunca le gustó hablar",
+    "idee": [
+      "idea",
+      "die Idee"
+    ],
+    "nacht": [
+      "noche",
+      "die Nacht"
+    ],
+    "wahre": "verdadera",
+    "zeigte": [
+      "mostró",
+      "zeigen"
+    ]
+  },
+  "chapters": [
+    {
+      "title": "Ein seltsames Angebot",
+      "paragraphs": [
+        [
+          [
+            "Als die Welt noch jung war, hatte Asgard noch keine starke Mauer.",
+            "Cuando el mundo todavía era joven, Asgard aún no tenía una muralla fuerte.",
+            {
+              "als": "cuando",
+              "noch": "todavía",
+              "war": [
+                "era",
+                "sein"
+              ]
+            }
+          ],
+          [
+            "Die Götter hatten Angst vor den Riesen.",
+            "Los dioses les tenían miedo a los gigantes.",
+            {
+              "hatten": [
+                "tenían",
+                "haben"
+              ],
+              "vor": "a",
+              "den": "a los"
+            }
+          ],
+          [
+            "Eines Tages kam ein Baumeister mit seinem Pferd nach Asgard.",
+            "Un día llegó a Asgard un constructor con su caballo.",
+            {
+              "mit": "con",
+              "nach": "a"
+            }
+          ],
+          [
+            "„Ich baue euch eine Mauer, so hoch und so stark, dass kein Riese hineinkommt“, sagte er.",
+            "«Les construyo una muralla tan alta y tan fuerte que ningún gigante podrá entrar», dijo.",
+            {
+              "so": "tan",
+              "dass": "que"
+            }
+          ],
+          [
+            "„Und ich schaffe das in einem einzigen Winter.“",
+            "«Y lo logro en un solo invierno.»",
+            {
+              "das": "eso, lo"
+            }
+          ]
+        ],
+        [
+          [
+            "„Und was willst du dafür?“, fragte Odin.",
+            "«¿Y qué quieres a cambio?», preguntó Odín."
+          ],
+          [
+            "„Ich will Freyja als meine Frau. Und dazu die Sonne und den Mond.“",
+            "«Quiero a Freyja como esposa. Y además el sol y la luna.»",
+            {
+              "als": "como",
+              "dazu": "además"
+            }
+          ],
+          [
+            "Freyja wurde blass.",
+            "Freyja se puso pálida.",
+            {
+              "wurde": [
+                "se puso",
+                "werden"
+              ]
+            }
+          ],
+          [
+            "Die Götter wollten den Fremden schon wegschicken, aber da flüsterte Loki:",
+            "Los dioses ya querían echar al forastero, pero entonces Loki susurró:",
+            {
+              "den": "al",
+              "da": "entonces"
+            }
+          ],
+          [
+            "„Wartet! Wir sagen Ja, aber mit Bedingungen, die er nie erfüllen kann.",
+            "«¡Esperen! Le decimos que sí, pero con condiciones que nunca podrá cumplir.",
+            {
+              "die": "que",
+              "er": "él"
+            }
+          ],
+          [
+            "Die Mauer muss am ersten Sommertag fertig sein, und kein Mensch darf ihm helfen.",
+            "La muralla tiene que estar lista el primer día del verano, y ninguna persona puede ayudarlo.",
+            {
+              "ihm": "lo (a él)",
+              "sein": [
+                "estar",
+                "sein"
+              ]
+            }
+          ],
+          [
+            "Das schafft er nie. Dann bekommt er nichts, und wir haben trotzdem eine halbe Mauer!“",
+            "Eso no lo logra nunca. Entonces no se lleva nada, ¡y nosotros tenemos de todos modos media muralla!»",
+            {
+              "das": "eso",
+              "dann": "entonces"
+            }
+          ]
+        ],
+        [
+          [
+            "Die Götter fanden die Idee gut.",
+            "A los dioses les pareció buena la idea."
+          ],
+          [
+            "Der Baumeister fragte nur: „Darf mir mein Pferd Svadilfari helfen?“",
+            "El constructor solo preguntó: «¿Puede ayudarme mi caballo Svadilfari?»",
+            {
+              "mir": "me (a mí)"
+            }
+          ],
+          [
+            "„Natürlich“, sagte Loki und lächelte. „Was kann ein Pferd schon tun?“",
+            "«Claro», dijo Loki, y sonrió. «¿Qué puede hacer un caballo?»",
+            {
+              "was": "qué",
+              "schon": "(partícula: ¿qué va a poder…?)"
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "title": "Ein sehr starkes Pferd",
+      "paragraphs": [
+        [
+          [
+            "Am ersten Wintertag begann der Baumeister mit der Arbeit.",
+            "El primer día del invierno, el constructor empezó a trabajar.",
+            {
+              "mit": "con"
+            }
+          ],
+          [
+            "Am Tag baute er die Mauer, und in der Nacht holte Svadilfari die Steine.",
+            "De día construía la muralla, y de noche Svadilfari traía las piedras."
+          ],
+          [
+            "Das Pferd zog Felsen, die so groß wie Häuser waren.",
+            "El caballo arrastraba rocas que eran tan grandes como casas.",
+            {
+              "die": "que",
+              "waren": [
+                "eran",
+                "sein"
+              ]
+            }
+          ],
+          [
+            "Die Götter staunten: Das Pferd arbeitete doppelt so viel wie der Mann.",
+            "Los dioses estaban asombrados: el caballo trabajaba el doble que el hombre.",
+            {
+              "das": "el"
+            }
+          ],
+          [
+            "Die Mauer wurde jeden Tag höher und stärker.",
+            "La muralla se hacía cada día más alta y más fuerte.",
+            {
+              "wurde": [
+                "se hacía",
+                "werden"
+              ]
+            }
+          ]
+        ],
+        [
+          [
+            "Drei Tage vor dem Sommer war die Mauer fast fertig. Nur das Tor fehlte noch.",
+            "Tres días antes del verano, la muralla estaba casi terminada. Solo faltaba la puerta.",
+            {
+              "vor": "antes de",
+              "war": [
+                "estaba",
+                "sein"
+              ],
+              "das": "la"
+            }
+          ],
+          [
+            "Jetzt bekamen die Götter Angst.",
+            "Ahora los dioses se asustaron.",
+            {
+              "angst": [
+                "miedo (Angst bekommen: asustarse)",
+                "die Angst"
+              ]
+            }
+          ],
+          [
+            "„Wer hatte diese dumme Idee?“, fragte Odin streng.",
+            "«¿Quién tuvo esta idea tan tonta?», preguntó Odín con severidad.",
+            {
+              "hatte": [
+                "tuvo",
+                "haben"
+              ]
+            }
+          ],
+          [
+            "Alle drehten sich langsam zu Loki um.",
+            "Todos se voltearon despacio hacia Loki.",
+            {
+              "zu": "hacia"
+            }
+          ],
+          [
+            "„Ohne Sonne und Mond wird die Welt kalt und dunkel“, sagten sie.",
+            "«Sin sol y sin luna, el mundo se volverá frío y oscuro», dijeron."
+          ],
+          [
+            "„Und Freyja muss mit einem Fremden gehen. Das ist deine Schuld, Loki!“",
+            "«Y Freyja tendrá que irse con un forastero. ¡Es tu culpa, Loki!»",
+            {
+              "muss": [
+                "tendrá que",
+                "müssen"
+              ],
+              "das": "eso"
+            }
+          ],
+          [
+            "„Wenn die Mauer fertig wird, bist du ein toter Gott“, sagte Thor.",
+            "«Si la muralla queda terminada, eres un dios muerto», dijo Thor.",
+            {
+              "wird": [
+                "queda (fertig werden: quedar terminada)",
+                "werden"
+              ],
+              "wenn": "si"
+            }
+          ]
+        ],
+        [
+          [
+            "Loki schluckte. „Keine Panik“, sagte er. „Ich habe einen Plan.“",
+            "Loki tragó saliva. «Sin pánico», dijo. «Tengo un plan.»"
+          ]
+        ]
+      ]
+    },
+    {
+      "title": "Die Stute im Wald",
+      "paragraphs": [
+        [
+          [
+            "Am Abend fuhr der Baumeister mit Svadilfari in den Wald, um Steine zu holen.",
+            "En la tarde, el constructor fue con Svadilfari al bosque para traer piedras.",
+            {
+              "um": "para",
+              "zu": "(um … zu: para)"
+            }
+          ],
+          [
+            "Plötzlich sprang eine schöne weiße Stute zwischen den Bäumen hervor und wieherte.",
+            "De repente, una hermosa yegua blanca salió de un salto de entre los árboles y relinchó."
+          ],
+          [
+            "Svadilfari sah die Stute, riss sich los und lief ihr nach.",
+            "Svadilfari vio a la yegua, se soltó de un tirón y corrió tras ella.",
+            {
+              "ihr": "(a ella)"
+            }
+          ],
+          [
+            "Der Baumeister rannte hinter den Pferden her und schrie, aber sie liefen die ganze Nacht durch den Wald.",
+            "El constructor corrió detrás de los caballos gritando, pero ellos corrieron toda la noche por el bosque.",
+            {
+              "hinter": "detrás de",
+              "sie": "ellos"
+            }
+          ],
+          [
+            "So holte er in dieser Nacht keine Steine – und in der nächsten auch nicht.",
+            "Así que esa noche no trajo piedras, y la siguiente tampoco.",
+            {
+              "so": "así que"
+            }
+          ]
+        ],
+        [
+          [
+            "Der Baumeister sah, dass er nicht mehr fertig werden konnte.",
+            "El constructor vio que ya no podía terminar a tiempo.",
+            {
+              "konnte": [
+                "podía",
+                "können"
+              ]
+            }
+          ],
+          [
+            "Da wurde er so wütend, dass er seine wahre Gestalt zeigte.",
+            "Entonces se enojó tanto que mostró su verdadera forma.",
+            {
+              "wurde": [
+                "se puso",
+                "werden"
+              ],
+              "seine": "su"
+            }
+          ],
+          [
+            "Jetzt sahen die Götter es: Er war gar kein Mensch, sondern ein Bergriese!",
+            "Ahora los dioses lo vieron: ¡no era ninguna persona, sino un gigante de las montañas!",
+            {
+              "es": "lo",
+              "war": [
+                "era",
+                "sein"
+              ]
+            }
+          ],
+          [
+            "Sie riefen Thor, und Thor kam sofort.",
+            "Llamaron a Thor, y Thor llegó enseguida."
+          ],
+          [
+            "Er schlug einmal mit Mjölnir zu, und das war das Ende des Riesen.",
+            "Dio un solo golpe con Mjölnir, y ese fue el fin del gigante.",
+            {
+              "zu": "(parte de «zuschlagen»: dar un golpe)",
+              "das": "ese, el",
+              "war": [
+                "fue",
+                "sein"
+              ],
+              "riesen": [
+                "gigante",
+                "der Riese"
+              ]
+            }
+          ]
+        ],
+        [
+          [
+            "Und die schöne Stute? Das war natürlich Loki.",
+            "¿Y la hermosa yegua? Era Loki, claro.",
+            {
+              "das": "esa, eso",
+              "war": [
+                "era",
+                "sein"
+              ]
+            }
+          ],
+          [
+            "Einige Monate später bekam er ein Fohlen: ein graues Pferd mit acht Beinen.",
+            "Unos meses después tuvo un potrillo: un caballo gris de ocho patas.",
+            {
+              "bekam": [
+                "tuvo",
+                "bekommen"
+              ]
+            }
+          ],
+          [
+            "Loki schenkte es Odin.",
+            "Loki se lo regaló a Odín.",
+            {
+              "es": "lo"
+            }
+          ],
+          [
+            "Es hieß Sleipnir und wurde das schnellste Pferd aller Welten.",
+            "Se llamaba Sleipnir y se volvió el caballo más rápido de todos los mundos.",
+            {
+              "es": "él (el caballo)",
+              "wurde": [
+                "se volvió",
+                "werden"
+              ]
+            }
+          ],
+          [
+            "So bekamen die Götter eine starke Mauer, ein wunderbares Pferd und eine Geschichte, über die Loki nie gern sprach.",
+            "Así los dioses consiguieron una muralla fuerte, un caballo maravilloso y una historia de la que a Loki nunca le gustó hablar.",
+            {
+              "so": "así",
+              "bekamen": [
+                "consiguieron",
+                "bekommen"
+              ],
+              "über die": "de la que"
+            }
+          ]
+        ]
+      ]
+    }
+  ]
+}

@@ -101,3 +101,80 @@ test("en francés «j'», «l'», «n'» van pegadas a su palabra y se explican 
   assert.deepEqual(word("J'ai le temps.").map(token=>[token.text,token.meaning]),[["J'ai le temps",'tengo tiempo']]);
   assert.deepEqual(word("J'ai faim").map(token=>token.text),["J'ai",'faim']);
 });
+
+import{tokenStatus,statusClass,setWordStatus,storyStats,vocabularyCounts,importedStory,newImport,splitSentences,paginate,pageOf,chapterList,pageNewKeys,markKnown,undoFinish,KNOWN,IGNORED,storySentences as sentencesOf}from'../src/reader_logic.js';
+
+test('estados LingQ: azul nueva, 1–4 aprendiendo, conocida e ignorada sin color',()=>{
+  const tokens=glossSentence('Le chat dort ici.',{},'fr').filter(token=>token.word);
+  const ctx={words:{chat:2,ici:IGNORED},seen:new Set(['le']),saved:new Set(['dort']),lang:'fr'};
+  assert.deepEqual(tokens.map(token=>tokenStatus(token,ctx)),[KNOWN,2,1,IGNORED]);
+  assert.equal(tokenStatus(glossSentence('Lune',{},'fr')[0],{lang:'fr'}),'new','sin clases, todo empieza azul');
+  assert.deepEqual([statusClass('new'),statusClass(3),statusClass(KNOWN),statusClass(IGNORED)],['rd-st-new','rd-st-3','','']);
+  assert.equal(setWordStatus({words:{a:1}},'a',null).words.a,undefined);
+});
+
+test('porcentaje de palabras nuevas y contador de vocabulario',()=>{
+  const story=importedStory(newImport({title:'t',text:'Le chat dort. Le chien dort.'}),'fr'),sentences=sentencesOf(story);
+  assert.deepEqual(storyStats(sentences,{words:{le:KNOWN,chat:1},lang:'fr'}),{unique:4,new:2,learning:1,percentNew:50});
+  assert.deepEqual(vocabularyCounts({le:KNOWN,chat:1,x:IGNORED},new Set(['dort','le']),new Set(['chien'])),{known:2,learning:2});
+});
+
+test('textos importados: frases, párrafos y capítulos con #',()=>{
+  assert.deepEqual(splitSentences('Oui! « Merci. » Il part.\n\n我好。你呢？'),[['Oui!','« Merci. »','Il part.'],['我好。','你呢？']]);
+  const story=importedStory({id:'imp-x',title:'T',text:'# Uno\nA b. C d.\n# Dos\nE f.'},'fr');
+  assert.deepEqual(story.chapters.map(chapter=>chapter.title),['Uno','Dos']);
+  assert.equal(importedStory({id:'i',title:'T',text:'Sin capítulos.'},'fr').chapters[0].title,'');
+  assert.equal(newImport({title:'',text:'   '}),null);
+  assert.equal(newImport({title:'',text:'Un deux trois quatre cinq six sept'}).title,'Un deux trois quatre cinq');
+});
+
+test('japonés y chino se cortan en palabras aunque no haya espacios',()=>{
+  assert.ok(wordSpans('私は学生です','ja').length>=3);
+  assert.ok(wordSpans('我是学生','zh').length>=2);
+});
+
+test('páginas de unas 120 palabras, sin mezclar capítulos',()=>{
+  const long=Array.from({length:40},(_,i)=>`Le chat ${i} dort bien.`).join(' ');
+  const story=importedStory({id:'imp-p',title:'T',text:`# Uno\n${long}\n\n${long}\n# Dos\nFin.`},'fr'),sentences=sentencesOf(story),pages=paginate(sentences,{lang:'fr'});
+  assert.ok(pages.every(page=>page.words<=130),'ninguna página se pasa de largo');
+  assert.equal(pages.at(-1).chapter,1);assert.equal(pages.at(-1).words,1);
+  const chapters=chapterList(story,pages);
+  assert.equal(chapters[1].firstPage,pages.length-1);
+  assert.equal(pageOf(pages,sentences.length-1),pages.length-1);
+  for(const id of['liebre-tortuga','musicos-bremen']){const tale=JSON.parse(fs.readFileSync(path.join(ROOT,id,'fr.json'),'utf8'));assert.ok(paginate(sentencesOf(tale),{lang:'fr'}).length>=2,`${id} tiene varias páginas`);}
+});
+
+test('al pasar de página las azules pasan a conocidas y se puede deshacer',()=>{
+  const story=importedStory({id:'imp-k',title:'T',text:'Le chat dort.'},'fr'),sentences=sentencesOf(story),pages=paginate(sentences,{lang:'fr'});
+  const keys=pageNewKeys(sentences,pages[0],{words:{chat:2},lang:'fr'});
+  assert.deepEqual(keys,['le','dort']);
+  const state=markKnown({words:{chat:2}},keys);
+  assert.deepEqual(state.words,{chat:2,le:KNOWN,dort:KNOWN});
+  assert.deepEqual(undoFinish(state,keys).words,{chat:2});
+});
+
+import{levelLocks,readsOf,REREADS,splitMarked}from'../src/reader_logic.js';
+
+test('un nivel se abre al terminar el anterior y releer cada libro',()=>{
+  const books=[{id:'a',level:'A1'},{id:'b',level:'A1'},{id:'c',level:'A2'},{id:'d',level:'B1'}];
+  let locks=levelLocks(books,{},'fr');
+  assert.equal(locks.A1.locked,false);assert.equal(locks.A2.locked,true);assert.equal(locks.B1.locked,true);
+  assert.deepEqual(locks.A2.blockedBy.missing.map(item=>item.id),['a','b']);
+  locks=levelLocks(books,{'a:fr':{reads:REREADS},'b:fr':{reads:REREADS-1}},'fr');
+  assert.equal(locks.A2.locked,true,'falta releer b');
+  locks=levelLocks(books,{'a:fr':{reads:REREADS},'b:fr':{reads:REREADS}},'fr');
+  assert.equal(locks.A2.locked,false);assert.equal(locks.B1.locked,true);
+  assert.equal(readsOf({done:true}),1,'lo terminado antes cuenta como una lectura');
+});
+
+test('los libros extra no hacen falta para abrir el nivel siguiente',()=>{
+  const books=[{id:'a',level:'A1'},{id:'x',level:'A1',extra:true},{id:'c',level:'A2'}];
+  assert.equal(levelLocks(books,{'a:ru':{reads:REREADS}},'ru').A2.locked,false);
+  assert.deepEqual(levelLocks(books,{},'ru').A2.blockedBy.missing.map(item=>item.id),['a']);
+});
+
+test('japonés y chino marcados con | se cortan igual en todos los navegadores',()=>{
+  const{text,spans}=splitMarked('むかし|むかし、|おじいさん|が|いました。');
+  assert.equal(text,'むかしむかし、おじいさんがいました。');
+  assert.deepEqual(spans.map(span=>text.slice(span.start,span.end)),['むかし','むかし','おじいさん','が','いました']);
+});
