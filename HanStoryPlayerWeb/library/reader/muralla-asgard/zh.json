@@ -1,0 +1,471 @@
+{
+  "id": "muralla-asgard",
+  "lang": "zh",
+  "level": "B1",
+  "title": "阿斯加德的城墙",
+  "titleEs": "La muralla de Asgard",
+  "glossary": {
+    "攻击": "gōngjī · atacar",
+    "工匠": "gōngjiàng · constructor, artesano",
+    "建": "jiàn · construir",
+    "道": "dào · (clasificador para muros y murallas)",
+    "够": "gòu · bastar, ser suficiente",
+    "报酬": "bàochou · pago, recompensa",
+    "过分": "guòfèn · excesivo, demasiado",
+    "急": "jí · apurarse, ponerse nervioso",
+    "干": "gàn · hacer, trabajar",
+    "半": "bàn · medio, mitad",
+    "不错": "búcuò · bueno, nada mal",
+    "干活": "gànhuó · trabajar",
+    "斯瓦迪尔法利": "Sīwǎdí'ěrfǎlì · Svadilfari (el caballo del constructor)",
+    "不得了": "bùdéliǎo · muchísimo, increíble",
+    "白天": "báitiān · de día",
+    "离": "lí · faltar para (离夏天三天 = faltan tres días para el verano)",
+    "差": "chà · faltar",
+    "大门": "dàmén · portón, puerta grande",
+    "一片": "yípiàn · todo (一片黑暗 = todo oscuro)",
+    "不然": "bùrán · si no",
+    "母马": "mǔmǎ · yegua",
+    "月": "yuè · mes",
+    "身": "shēn · (身后 = detrás de él)",
+    "小马": "xiǎomǎ · potrillo",
+    "生": "shēng · dar a luz, tener (un hijo)",
+    "名字": "míngzi · nombre",
+    "假装": "jiǎzhuāng · fingir",
+    "地": "de · (partícula: forma adverbios)",
+    "忙": "máng · (帮…忙 = ayudar)",
+    "活": "huó · trabajo",
+    "想": "xiǎng · pensar",
+    "对": "duì · hacia, a",
+    "送": "sòng · regalar (送给 = regalarle a)",
+    "条": "tiáo · (clasificador para cosas largas: patas)",
+    "腿": "tuǐ · pata, pierna",
+    "跟": "gēn · seguir (跟着 = siguiéndolo)",
+    "谁": "shéi · quién",
+    "只有": "zhǐyǒu · solo",
+    "怎么": "zěnme · cómo (怎么也不 = de ninguna manera)",
+    "城墙": "chéngqiáng · muralla",
+    "永远": "yǒngyuǎn · para siempre; (永远不 = nunca)",
+    "死": "sǐ · morir; muerto",
+    "杀": "shā · matar",
+    "回到": "huídào · volver a",
+    "追": "zhuī · perseguir",
+    "拼命": "pīnmìng · con todas sus fuerzas",
+    "像": "xiàng · como, parecerse a",
+    "担心": "dānxīn · preocuparse; preocupado",
+    "觉得": "juéde · pensar, sentir",
+    "问": "wèn · preguntar",
+    "黑暗": "hēi'àn · oscuridad; oscuro",
+    "一定": "yídìng · seguro, sin falta",
+    "过去": "guòqu · (hacia allá)",
+    "身边": "shēnbiān · al lado de, con",
+    "听见": "tīngjiàn · oír",
+    "帮": "bāng · ayudar",
+    "骑": "qí · montar, cabalgar",
+    "完成": "wánchéng · terminar, completar",
+    "很": "hěn · muy",
+    "久": "jiǔ · mucho tiempo",
+    "以前": "yǐqián · antes, hace (tiempo)",
+    "没有": "méiyǒu · no había; no tener",
+    "天": "tiān · día",
+    "也": "yě · también; (con negación) tampoco, ni",
+    "只": "zhǐ · solo",
+    "有": "yǒu · haber, tener",
+    "一": "yī · un, uno",
+    "个": "gè · (clasificador general)",
+    "大": "dà · grande",
+    "的": "de · (partícula: «de», une palabras)",
+    "是": "shì · ser, estar",
+    "世界": "shìjiè · mundo",
+    "又": "yòu · (又…又… = a la vez… y…)",
+    "到": "dào · a, hasta; llegar",
+    "上": "shàng · sobre, en",
+    "了": "le · (partícula: acción terminada o cambio)",
+    "里": "lǐ · dentro de, en",
+    "出来": "chūlai · salir (hacia afuera)",
+    "巨人": "jùrén · gigante",
+    "他": "tā · él; lo, le",
+    "叫": "jiào · llamarse",
+    "还": "hái · también, además",
+    "得": "de · (partícula: une el verbo con su resultado)",
+    "就": "jiù · entonces, ya; justamente",
+    "三": "sān · tres",
+    "奥丁": "Àodīng · Odín (el dios más importante)",
+    "和": "hé · y; con",
+    "长大": "zhǎngdà · crecer, hacerse grande",
+    "打": "dǎ · pelear, golpear",
+    "他们": "tāmen · ellos",
+    "用": "yòng · usar; con",
+    "身体": "shēntǐ · cuerpo",
+    "做": "zuò · hacer",
+    "把": "bǎ · (partícula: pone el objeto antes del verbo)",
+    "举": "jǔ · levantar",
+    "着": "zhe · (partícula: estado que dura)",
+    "它": "tā · él, ella (cosa o animal)",
+    "在": "zài · en; estar en",
+    "给": "gěi · dar",
+    "就是": "jiùshì · justamente ser, ser precisamente",
+    "托尔": "Tuō'ěr · Thor (dios del trueno)",
+    "来": "lái · venir; (hacia acá)",
+    "去": "qù · ir; (para ir a hacer algo)",
+    "可是": "kěshì · pero",
+    "下": "xià · debajo; (hacia abajo: 坐下 = sentarse)",
+    "都": "dōu · todo; hasta, incluso",
+    "气": "qì · enojarse",
+    "洛基": "Luòjī · Loki (dios bromista y tramposo)",
+    "快": "kuài · rápido",
+    "有人": "yǒurén · alguien",
+    "妙尔尼尔": "Miào'ěrní'ěr · Mjölnir (el martillo de Thor)",
+    "不": "bù · no",
+    "能": "néng · poder",
+    "阿斯加德": "Āsījiādé · Asgard (el mundo de los dioses)",
+    "马上": "mǎshàng · enseguida",
+    "女神": "nǚshén · diosa",
+    "芙蕾雅": "Fúlěiyǎ · Freyja (diosa de la belleza y el amor)",
+    "你": "nǐ · tú; te",
+    "我": "wǒ · yo; me",
+    "山": "shān · monte, colina",
+    "好": "hǎo · bien",
+    "吗": "ma · (partícula de pregunta)",
+    "笑": "xiào · reír; reírse de",
+    "你们": "nǐmen · ustedes",
+    "要": "yào · querer, pedir",
+    "可以": "kěyǐ · está bien; poder",
+    "必须": "bìxū · tener que",
+    "这": "zhè · este, esta",
+    "大家": "dàjiā · todos",
+    "我们": "wǒmen · nosotros",
+    "别": "bié · no (hagas)",
+    "众神": "zhòngshén · los dioses",
+    "办法": "bànfǎ · solución, manera",
+    "说": "shuō · decir",
+    "让": "ràng · que (alguien haga algo), dejar",
+    "看": "kàn · ver, mirar",
+    "脸": "liǎn · cara",
+    "会": "huì · (lo que va a pasar)",
+    "进": "jìn · (hacia adentro)",
+    "非常": "fēicháng · muy",
+    "开始": "kāishǐ · empezar",
+    "整": "zhěng · entero",
+    "八": "bā · ocho",
+    "呆": "dāi · quedarse pasmado (看呆了 = quedarse boquiabierto)",
+    "没": "méi · no (en pasado)",
+    "过": "guo · (partícula: haber hecho alguna vez)",
+    "太": "tài · demasiado, tanto",
+    "夜": "yè · noche",
+    "一下": "yíxià · (un poco, una vez)",
+    "起": "qǐ · (hacia arriba)",
+    "红": "hóng · rojo",
+    "放": "fàng · poner",
+    "扔": "rēng · tirar, arrojar",
+    "这样": "zhèyàng · así (就这样 = así fue como)",
+    "不过": "búguò · pero, sin embargo",
+    "那": "nà · eso, aquello",
+    "以后": "yǐhòu · después (从那以后 = desde entonces)",
+    "多": "duō · mucho, muchos",
+    "每": "měi · cada",
+    "晚上": "wǎnshang · noche",
+    "往": "wǎng · hacia",
+    "声": "shēng · (clasificador para gritos: 大叫一声 = dar un gran grito)",
+    "回来": "huílai · volver",
+    "匹": "pǐ · (clasificador para caballos)",
+    "马": "mǎ · caballo",
+    "斯雷普尼尔": "Sīléipǔní'ěr · Sleipnir (el caballo de ocho patas de Odín)",
+    "跑": "pǎo · correr",
+    "比": "bǐ · que (para comparar)",
+    "什么": "shénme · qué (什么都 = todo)",
+    "力气": "lìqi · fuerza",
+    "妻子": "qīzi · esposa",
+    "喜欢": "xǐhuan · gustar",
+    "害怕": "hàipà · tener miedo, asustarse",
+    "拉": "lā · jalar, mover",
+    "最": "zuì · el más",
+    "呢": "ne · ¿y…? (partícula de pregunta)",
+    "漂亮": "piàoliang · bonito",
+    "次": "cì · vez",
+    "森林": "sēnlín · bosque",
+    "特别": "tèbié · especialmente, muy",
+    "一样": "yíyàng · igual",
+    "原来": "yuánlái · resulta que",
+    "小声": "xiǎoshēng · en voz baja",
+    "高": "gāo · alto",
+    "留": "liú · quedarse",
+    "完": "wán · terminar",
+    "越": "yuè · (越…越… = cuanto más…, más…)",
+    "变": "biàn · volverse",
+    "夏天": "xiàtiān · verano",
+    "几": "jǐ · unos, algunos",
+    "妈妈": "māma · mamá",
+    "后面": "hòumiàn · detrás de",
+    "很久以前": "hěn jiǔ yǐqián · hace mucho tiempo, érase una vez",
+    "孩子": "háizi · hijo, niño",
+    "成": "chéng · convertirse en",
+    "有一天": "yǒu yì tiān · un día",
+    "大叫": "dàjiào · gritar",
+    "突然": "tūrán · de repente",
+    "主意": "zhǔyi · idea",
+    "灰色": "huīsè · gris",
+    "一个人": "yí ge rén · solo",
+    "冬天": "dōngtiān · invierno",
+    "太阳": "tàiyáng · sol",
+    "白": "bái · blanco",
+    "美丽": "měilì · hermoso",
+    "海": "hǎi · mar",
+    "石头": "shítou · piedra",
+    "时候": "shíhou · (…的时候 = cuando…)",
+    "抓住": "zhuāzhù · atrapar",
+    "块": "kuài · (clasificador: pedazo)",
+    "后": "hòu · detrás de",
+    "上去": "shàngqu · subir",
+    "天上": "tiānshàng · el cielo, en el cielo",
+    "结实": "jiēshi · fuerte, resistente",
+    "月亮": "yuèliang · luna"
+  },
+  "chapters": [
+    {
+      "title": "奇怪的工匠",
+      "paragraphs": [
+        [
+          [
+            "很|久|以前，|阿斯加德|还|没有|城墙。",
+            "Hace mucho tiempo, Asgard todavía no tenía muralla."
+          ],
+          [
+            "众神|很|担心|巨人|会|来|攻击|他们。",
+            "Los dioses temían que los gigantes vinieran a atacarlos."
+          ],
+          [
+            "有|一|天，|一|个|工匠|骑|着|马|来|到|了|阿斯加德。",
+            "Un día, un constructor llegó a Asgard montado en un caballo."
+          ],
+          [
+            "“我|可以|给|你们|建|一|道|又|高|又|结实|的|城墙，|巨人|永远|也|进|不|来。”",
+            "«Puedo construirles una muralla alta y sólida; los gigantes nunca podrán entrar.»"
+          ],
+          [
+            "“只|要|一|个|冬天|就|够|了。”",
+            "«Con un solo invierno me basta.»"
+          ],
+          [
+            "“那|你|要|什么|报酬？”|奥丁|问。",
+            "«¿Y qué quieres a cambio?», preguntó Odín."
+          ],
+          [
+            "工匠|笑|了：“我|要|女神|芙蕾雅|做|我|的|妻子，|还|要|太阳|和|月亮。”",
+            "El constructor sonrió: «Quiero a la diosa Freyja como esposa, y también el sol y la luna.»"
+          ]
+        ],
+        [
+          [
+            "芙蕾雅|气|得|脸|都|红|了。",
+            "Freyja se enojó tanto que se le puso roja la cara."
+          ],
+          [
+            "众神|也|觉得|太|过分|了。",
+            "A los dioses también les pareció demasiado."
+          ],
+          [
+            "可是|洛基|小声|说：“别|急，|我|有|个|好|主意。”",
+            "Pero Loki dijo en voz baja: «Calma, tengo una buena idea.»"
+          ],
+          [
+            "“我们|就|说：|你|只|能|一个人|干，|夏天|来|以前|必须|完成。”",
+            "«Le decimos: solo puedes trabajar tú solo, y tienes que terminar antes de que llegue el verano.»"
+          ],
+          [
+            "“他|一定|做|不|完。|那|我们|什么|都|不|用|给，|还|能|白|得|半|道|城墙！”",
+            "«Seguro que no termina. Entonces no tendremos que darle nada, ¡y encima nos quedamos gratis con media muralla!»",
+            {
+              "白": "bái · gratis, sin pagar",
+              "得": "dé · obtener"
+            }
+          ],
+          [
+            "众神|都|觉得|这|个|主意|不错。",
+            "A todos los dioses les pareció buena idea."
+          ],
+          [
+            "工匠|想|了|想，|说：“好。|不过，|让|我|的|马|帮|我，|可以|吗？”",
+            "El constructor lo pensó y dijo: «De acuerdo. Pero ¿puede ayudarme mi caballo?»"
+          ],
+          [
+            "洛基|说：“一|匹|马|能|帮|什么|忙？|可以！”",
+            "Loki dijo: «¿En qué va a ayudar un caballo? ¡Claro que sí!»"
+          ]
+        ]
+      ]
+    },
+    {
+      "title": "神奇的马",
+      "paragraphs": [
+        [
+          [
+            "冬天|开始|了，|工匠|也|开始|干活。",
+            "Empezó el invierno y el constructor se puso a trabajar."
+          ],
+          [
+            "他|的|马|叫|斯瓦迪尔法利，|力气|大|得|不得了。",
+            "Su caballo se llamaba Svadilfari y tenía una fuerza increíble."
+          ],
+          [
+            "晚上，|马|拉|来|像|山|一样|大|的|石头。",
+            "De noche, el caballo acarreaba piedras grandes como montañas."
+          ],
+          [
+            "白天，|工匠|把|石头|一|块|一|块|地|放|上去。",
+            "De día, el constructor las colocaba una por una."
+          ],
+          [
+            "众神|看|呆|了：“这|匹|马|干|的|活|比|工匠|还|多！”",
+            "Los dioses se quedaron boquiabiertos: «¡Este caballo trabaja más que el constructor!»"
+          ]
+        ],
+        [
+          [
+            "城墙|一|天|比|一|天|高。",
+            "La muralla crecía día con día."
+          ],
+          [
+            "离|夏天|只有|三|天|的|时候，|城墙|只|差|一|个|大门|了。",
+            "Cuando faltaban solo tres días para el verano, a la muralla solo le faltaba el portón."
+          ],
+          [
+            "众神|害怕|了。",
+            "Los dioses se asustaron."
+          ],
+          [
+            "“没有|芙蕾雅，|阿斯加德|就|没有|美丽|了！”",
+            "«¡Sin Freyja, Asgard se quedará sin belleza!»"
+          ],
+          [
+            "“没有|太阳|和|月亮，|世界|就|会|一片|黑暗！”",
+            "«¡Sin el sol y la luna, el mundo quedará en tinieblas!»"
+          ],
+          [
+            "奥丁|问：“这|是|谁|的|主意？”",
+            "Odín preguntó: «¿De quién fue esta idea?»"
+          ],
+          [
+            "大家|都|看|着|洛基。",
+            "Todos miraron a Loki."
+          ],
+          [
+            "众神|抓|住|洛基：“你|想|办法！|不然|我们|就|杀|了|你！”",
+            "Los dioses agarraron a Loki: «¡Busca una solución! ¡Si no, te matamos!»"
+          ],
+          [
+            "洛基|害怕|了：“好，|好，|我|来|想|办法。”",
+            "Loki se asustó: «Está bien, está bien, yo lo arreglo.»"
+          ]
+        ]
+      ]
+    },
+    {
+      "title": "八条腿的小马",
+      "paragraphs": [
+        [
+          [
+            "那|天|晚上，|斯瓦迪尔法利|又|去|拉|石头。",
+            "Esa noche, Svadilfari fue otra vez a acarrear piedras."
+          ],
+          [
+            "突然，|森林|里|跑|出来|一|匹|漂亮|的|白|母马。",
+            "De pronto, una bonita yegua blanca salió corriendo del bosque."
+          ],
+          [
+            "它|对|着|斯瓦迪尔法利|叫|了|一|声，|就|往|森林|里|跑。",
+            "Le relinchó a Svadilfari y se metió corriendo en el bosque.",
+            {
+              "叫": "jiào · relinchar"
+            }
+          ],
+          [
+            "斯瓦迪尔法利|扔|下|石头，|拼命|地|追|了|过去。",
+            "Svadilfari soltó las piedras y salió tras ella a toda velocidad."
+          ],
+          [
+            "工匠|在|后面|追|了|一|整|夜，|也|没|追|上。",
+            "El constructor corrió detrás de él toda la noche y no logró alcanzarlo."
+          ],
+          [
+            "这|匹|母马|是|谁|呢？|就是|洛基|变|的！",
+            "¿Y quién era esa yegua? ¡Era Loki transformado!"
+          ]
+        ],
+        [
+          [
+            "没有|马，|工匠|一个人|怎么|也|做|不|完。",
+            "Sin el caballo, el constructor solo no podía terminar de ninguna manera."
+          ],
+          [
+            "他|气|得|大|叫，|身体|越|变|越|大。",
+            "Gritó de rabia y su cuerpo se hizo cada vez más grande."
+          ],
+          [
+            "原来|他|是|一|个|巨人！",
+            "¡Resulta que era un gigante!"
+          ],
+          [
+            "众神|马上|叫|来|了|托尔。",
+            "Los dioses llamaron enseguida a Thor.",
+            {
+              "叫": "jiào · llamar (a alguien)"
+            }
+          ],
+          [
+            "托尔|举|起|妙尔尼尔，|一|下|就|打|死|了|巨人。",
+            "Thor levantó a Mjölnir y de un solo golpe mató al gigante.",
+            {
+              "一下": "yíxià · de un golpe"
+            }
+          ],
+          [
+            "就|这样，|芙蕾雅、|太阳|和|月亮|都|留|在|了|众神|身边。",
+            "Así, Freyja, el sol y la luna se quedaron con los dioses."
+          ]
+        ],
+        [
+          [
+            "洛基|很|久|都|没有|回来。",
+            "Loki tardó mucho en volver."
+          ],
+          [
+            "过|了|几|个|月，|他|回到|阿斯加德，|身|后|跟|着|一|匹|灰色|的|小马。",
+            "Unos meses después regresó a Asgard, seguido de un potrillo gris.",
+            {
+              "过": "guò · pasar (el tiempo)"
+            }
+          ],
+          [
+            "这|匹|小马|很|特别：|它|有|八|条|腿！",
+            "Ese potrillo era muy especial: ¡tenía ocho patas!"
+          ],
+          [
+            "原来，|这|是|洛基|生|的|孩子。",
+            "Resulta que era el hijo que Loki había tenido."
+          ],
+          [
+            "洛基|把|小马|送|给|了|奥丁。",
+            "Loki se lo regaló a Odín."
+          ],
+          [
+            "小马|长大|以后，|成|了|世界|上|跑|得|最|快|的|马，|名字|叫|斯雷普尼尔。",
+            "Cuando creció, se convirtió en el caballo más rápido del mundo, y se llamaba Sleipnir."
+          ],
+          [
+            "它|能|在|天|上|跑，|也|能|在|海|上|跑。",
+            "Podía correr por el cielo y también sobre el mar."
+          ],
+          [
+            "奥丁|非常|喜欢|它。",
+            "A Odín le encantaba."
+          ],
+          [
+            "不过，|每|次|有人|问：“斯雷普尼尔|的|妈妈|是|谁？”|洛基|都|假装|没|听见。",
+            "Pero cada vez que alguien preguntaba «¿Quién es la mamá de Sleipnir?», Loki se hacía el que no oía."
+          ]
+        ]
+      ]
+    }
+  ]
+}

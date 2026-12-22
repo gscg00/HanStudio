@@ -1,0 +1,707 @@
+{
+ "id": "norse-creacion",
+ "lang": "ko",
+ "level": "A2",
+ "title": "세상의 시작",
+ "titleEs": "El origen del mundo",
+ "glossary": {
+  "아주 먼 옛날에는": "hace muchísimo tiempo",
+  "세상이": [
+   "el mundo (sujeto)",
+   "세상 + 이"
+  ],
+  "세상을": [
+   "el mundo (objeto)",
+   "세상 + 을"
+  ],
+  "세상": "el mundo",
+  "없었어요": [
+   "no había, no existía",
+   "없다"
+  ],
+  "땅도": [
+   "ni la tierra (con negación)",
+   "땅 + 도"
+  ],
+  "없고": [
+   "no había y…",
+   "없다 + 고"
+  ],
+  "바다도": [
+   "ni el mar (con negación)",
+   "바다 + 도"
+  ],
+  "하늘도": [
+   "ni el cielo (con negación)",
+   "하늘 + 도"
+  ],
+  "커다란": [
+   "enorme",
+   "커다랗다"
+  ],
+  "빈": [
+   "vacío",
+   "비다"
+  ],
+  "공간만": [
+   "solo un espacio",
+   "공간 + 만"
+  ],
+  "있었어요": [
+   "había, estaba",
+   "있다"
+  ],
+  "그": "ese, esa",
+  "공간의": [
+   "del espacio",
+   "공간 + 의"
+  ],
+  "이름은": [
+   "el nombre (tema)",
+   "이름 + 은"
+  ],
+  "긴눙가가프였어요": [
+   "era Ginnungagap (el gran vacío del principio)",
+   "긴눙가가프 + 이다"
+  ],
+  "북쪽에는": [
+   "en el norte",
+   "북쪽 + 에 + 는"
+  ],
+  "남쪽에는": [
+   "en el sur",
+   "남쪽 + 에 + 는"
+  ],
+  "얼음의 나라": [
+   "el país del hielo",
+   "얼음 + 의 + 나라"
+  ],
+  "불의 나라": [
+   "el país del fuego",
+   "불 + 의 + 나라"
+  ],
+  "니플헤임이": [
+   "Niflheim, el mundo del hielo y la niebla (sujeto)",
+   "니플헤임 + 이"
+  ],
+  "니플헤임의": [
+   "de Niflheim (el mundo del hielo)",
+   "니플헤임 + 의"
+  ],
+  "무스펠헤임이": [
+   "Muspelheim, el mundo del fuego (sujeto)",
+   "무스펠헤임 + 이"
+  ],
+  "무스펠헤임의": [
+   "de Muspelheim (el mundo del fuego)",
+   "무스펠헤임 + 의"
+  ],
+  "뜨거운": [
+   "caliente",
+   "뜨겁다"
+  ],
+  "바람이": [
+   "el viento (sujeto)",
+   "바람 + 이"
+  ],
+  "얼음에": [
+   "al hielo",
+   "얼음 + 에"
+  ],
+  "닿았어요": [
+   "llegó hasta, tocó",
+   "닿다"
+  ],
+  "그러자": "entonces, en ese momento",
+  "얼음이": [
+   "el hielo (sujeto)",
+   "얼음 + 이"
+  ],
+  "조금씩": "poco a poco",
+  "녹았어요": [
+   "se derritió",
+   "녹다"
+  ],
+  "녹은": [
+   "derretido",
+   "녹다"
+  ],
+  "얼음에서": [
+   "del hielo",
+   "얼음 + 에서"
+  ],
+  "얼음을": [
+   "el hielo (objeto)",
+   "얼음 + 을"
+  ],
+  "얼음 밖으로": [
+   "fuera del hielo",
+   "얼음 + 밖 + 으로"
+  ],
+  "거인": "gigante",
+  "이미르가": [
+   "Ymir, el primer gigante (sujeto)",
+   "이미르 + 가"
+  ],
+  "이미르는": [
+   "Ymir, el primer gigante (tema)",
+   "이미르 + 는"
+  ],
+  "이미르와": [
+   "con Ymir (el gigante)",
+   "이미르 + 와"
+  ],
+  "이미르를": [
+   "a Ymir (el gigante, objeto)",
+   "이미르 + 를"
+  ],
+  "이미르의": [
+   "de Ymir (el gigante)",
+   "이미르 + 의"
+  ],
+  "태어났어요": [
+   "nació, nacieron",
+   "태어나다"
+  ],
+  "아주": "muy",
+  "크고": [
+   "grande y…",
+   "크다 + 고"
+  ],
+  "무서운": [
+   "temible, que da miedo",
+   "무섭다"
+  ],
+  "거인이었어요": [
+   "era un gigante",
+   "거인 + 이다"
+  ],
+  "같은": [
+   "mismo",
+   "같다"
+  ],
+  "암소": "vaca",
+  "아우둠라도": [
+   "también Audhumla (la vaca primordial)",
+   "아우둠라 + 도"
+  ],
+  "아우둠라의": [
+   "de Audhumla (la vaca)",
+   "아우둠라 + 의"
+  ],
+  "아우둠라는": [
+   "Audhumla, la vaca (tema)",
+   "아우둠라 + 는"
+  ],
+  "나왔어요": [
+   "salió",
+   "나오다"
+  ],
+  "우유를": [
+   "la leche (objeto)",
+   "우유 + 를"
+  ],
+  "마시고 살았어요": [
+   "vivía bebiendo, vivía de",
+   "마시다 + 고 + 살다"
+  ],
+  "짠": [
+   "salado",
+   "짜다"
+  ],
+  "핥아 먹었어요": [
+   "lamía (y se lo comía)",
+   "핥다 + 아 + 먹다"
+  ],
+  "첫째 날에는": [
+   "el primer día",
+   "첫째 + 날 + 에 + 는"
+  ],
+  "둘째 날에는": [
+   "el segundo día",
+   "둘째 + 날 + 에 + 는"
+  ],
+  "셋째 날에는": [
+   "el tercer día",
+   "셋째 + 날 + 에 + 는"
+  ],
+  "머리카락이": [
+   "un cabello, el pelo (sujeto)",
+   "머리카락 + 이"
+  ],
+  "머리가": [
+   "una cabeza (sujeto)",
+   "머리 + 가"
+  ],
+  "남자 한 명이": [
+   "un hombre (sujeto)",
+   "남자 + 한 + 명 + 이"
+  ],
+  "다": "entero, todo",
+  "남자의": [
+   "del hombre",
+   "남자 + 의"
+  ],
+  "부리였어요": [
+   "era Buri (el primer dios, abuelo de Odín)",
+   "부리 + 이다"
+  ],
+  "부리는": [
+   "Buri, el abuelo de Odín (tema)",
+   "부리 + 는"
+  ],
+  "부리의": [
+   "de Buri",
+   "부리 + 의"
+  ],
+  "오딘의": [
+   "de Odín (el dios principal)",
+   "오딘 + 의"
+  ],
+  "할아버지예요": [
+   "es el abuelo",
+   "할아버지 + 이다"
+  ],
+  "시간이 지나고": [
+   "pasó el tiempo y…",
+   "시간 + 이 + 지나다 + 고"
+  ],
+  "손자 세 명이": [
+   "tres nietos (sujeto)",
+   "손자 + 세 + 명 + 이"
+  ],
+  "오딘과": [
+   "Odín y…",
+   "오딘 + 과"
+  ],
+  "빌리와": [
+   "Vili (hermano de Odín) y…",
+   "빌리 + 와"
+  ],
+  "베": "Vé (hermano de Odín)",
+  "삼 형제였어요": [
+   "eran tres hermanos",
+   "삼 + 형제 + 이다"
+  ],
+  "삼 형제는": [
+   "los tres hermanos (tema)",
+   "삼 + 형제 + 는"
+  ],
+  "힘을 합쳐서": [
+   "uniendo sus fuerzas",
+   "힘 + 을 + 합치다 + 어서"
+  ],
+  "싸웠어요": [
+   "lucharon",
+   "싸우다"
+  ],
+  "그리고": "y",
+  "마침내": "por fin",
+  "이겼어요": [
+   "vencieron, ganaron",
+   "이기다"
+  ],
+  "몸으로": [
+   "con el cuerpo",
+   "몸 + 으로"
+  ],
+  "만들었어요": [
+   "hicieron",
+   "만들다"
+  ],
+  "살은": [
+   "la carne (tema)",
+   "살 + 은"
+  ],
+  "땅이": [
+   "la tierra (con 되다: se volvió tierra)",
+   "땅 + 이"
+  ],
+  "되었어요": [
+   "se convirtió en",
+   "되다"
+  ],
+  "피는": [
+   "la sangre (tema)",
+   "피 + 는"
+  ],
+  "바다가": [
+   "el mar (con 되다)",
+   "바다 + 가"
+  ],
+  "뼈는": [
+   "los huesos (tema)",
+   "뼈 + 는"
+  ],
+  "산이": [
+   "las montañas (con 되다)",
+   "산 + 이"
+  ],
+  "머리뼈는": [
+   "el cráneo (tema)",
+   "머리뼈 + 는"
+  ],
+  "하늘이": [
+   "el cielo (con 되다)",
+   "하늘 + 이"
+  ],
+  "조금": "un poco",
+  "무섭지만": [
+   "da miedo, pero…",
+   "무섭다 + 지만"
+  ],
+  "정말": "de verdad, realmente",
+  "대단한 일이었어요": [
+   "fue algo increíble",
+   "대단하다 + 일 + 이다"
+  ],
+  "한가운데에는": [
+   "justo en el centro",
+   "한가운데 + 에 + 는"
+  ],
+  "물푸레나무가": [
+   "un fresno (sujeto)",
+   "물푸레나무 + 가"
+  ],
+  "자랐어요": [
+   "creció",
+   "자라다"
+  ],
+  "이": "este, esta",
+  "나무의": [
+   "del árbol",
+   "나무 + 의"
+  ],
+  "이그드라실이에요": [
+   "es Yggdrasil (el árbol del mundo)",
+   "이그드라실 + 이다"
+  ],
+  "이그드라실의": [
+   "de Yggdrasil (el árbol del mundo)",
+   "이그드라실 + 의"
+  ],
+  "가지와": [
+   "las ramas y…",
+   "가지 + 와"
+  ],
+  "뿌리는": [
+   "las raíces (tema)",
+   "뿌리 + 는"
+  ],
+  "아홉 개의": [
+   "nueve (de cosas)",
+   "아홉 + 개 + 의"
+  ],
+  "이어 주었어요": [
+   "unían, conectaban",
+   "잇다 + 어 주다"
+  ],
+  "어느 날": "un día",
+  "바닷가를": [
+   "por la playa",
+   "바닷가 + 를"
+  ],
+  "걷고 있었어요": [
+   "estaban caminando",
+   "걷다 + 고 있다"
+  ],
+  "모래 위에": [
+   "sobre la arena",
+   "모래 + 위 + 에"
+  ],
+  "나무토막 두 개가": [
+   "dos troncos, dos trozos de madera (sujeto)",
+   "나무토막 + 두 + 개 + 가"
+  ],
+  "오딘은": [
+   "Odín, el dios principal (tema)",
+   "오딘 + 은"
+  ],
+  "나무토막에": [
+   "a los troncos",
+   "나무토막 + 에"
+  ],
+  "숨과": [
+   "aliento y…",
+   "숨 + 과"
+  ],
+  "생명을": [
+   "vida (objeto)",
+   "생명 + 을"
+  ],
+  "주었어요": [
+   "dio",
+   "주다"
+  ],
+  "빌리는": [
+   "Vili, hermano de Odín (tema)",
+   "빌리 + 는"
+  ],
+  "생각하는 마음을": [
+   "una mente para pensar (objeto)",
+   "생각하다 + 마음 + 을"
+  ],
+  "베는": [
+   "Vé, hermano de Odín (tema)",
+   "베 + 는"
+  ],
+  "얼굴과": [
+   "cara y…",
+   "얼굴 + 과"
+  ],
+  "목소리를": [
+   "voz (objeto)",
+   "목소리 + 를"
+  ],
+  "이렇게": "así, de esta manera",
+  "첫 번째": "primero",
+  "사람들이": [
+   "las personas (sujeto)",
+   "사람 + 들 + 이"
+  ],
+  "남자는": [
+   "el hombre (tema)",
+   "남자 + 는"
+  ],
+  "아스크": "Ask (el primer hombre)",
+  "여자는": [
+   "la mujer (tema)",
+   "여자 + 는"
+  ],
+  "엠블라였어요": [
+   "era Embla (la primera mujer)",
+   "엠블라 + 이다"
+  ],
+  "신들은": [
+   "los dioses (tema)",
+   "신 + 들 + 은"
+  ],
+  "사람들에게": [
+   "a las personas",
+   "사람 + 들 + 에게"
+  ],
+  "미드가르드를": [
+   "Midgard, el mundo de los humanos (objeto)",
+   "미드가르드 + 를"
+  ],
+  "미드가르드는": [
+   "Midgard, el mundo de los humanos (tema)",
+   "미드가르드 + 는"
+  ],
+  "가운데": "en medio, del medio",
+  "땅": "tierra",
+  "이라는 뜻이에요": [
+   "quiere decir…",
+   "이라는 + 뜻 + 이다"
+  ],
+  "하늘 높은 곳에 있는": [
+   "que está en lo alto del cielo",
+   "하늘 + 높다 + 곳 + 에 + 있다"
+  ],
+  "아스가르드에": [
+   "en Asgard (el mundo de los dioses)",
+   "아스가르드 + 에"
+  ],
+  "살았어요": [
+   "vivían",
+   "살다"
+  ],
+  "시작되었어요": [
+   "empezó",
+   "시작되다"
+  ]
+ },
+ "chapters": [
+  {
+   "title": "",
+   "paragraphs": [
+    [
+     [
+      "아주 먼 옛날에는 세상이 없었어요.",
+      "Hace muchísimo tiempo, el mundo no existía."
+     ],
+     [
+      "땅도 없고 바다도 없고 하늘도 없었어요.",
+      "No había tierra, ni mar, ni cielo."
+     ],
+     [
+      "커다란 빈 공간만 있었어요.",
+      "Solo había un enorme espacio vacío."
+     ],
+     [
+      "그 공간의 이름은 긴눙가가프였어요.",
+      "Ese espacio se llamaba Ginnungagap."
+     ]
+    ],
+    [
+     [
+      "빈 공간의 북쪽에는 얼음의 나라 니플헤임이 있었어요.",
+      "Al norte del vacío estaba Niflheim, el país del hielo."
+     ],
+     [
+      "남쪽에는 불의 나라 무스펠헤임이 있었어요.",
+      "Al sur estaba Muspelheim, el país del fuego."
+     ],
+     [
+      "무스펠헤임의 뜨거운 바람이 니플헤임의 얼음에 닿았어요.",
+      "El viento caliente de Muspelheim llegó hasta el hielo de Niflheim."
+     ],
+     [
+      "그러자 얼음이 조금씩 녹았어요.",
+      "Entonces el hielo empezó a derretirse poco a poco."
+     ]
+    ],
+    [
+     [
+      "녹은 얼음에서 거인 이미르가 태어났어요.",
+      "Del hielo derretido nació el gigante Ymir."
+     ],
+     [
+      "이미르는 아주 크고 무서운 거인이었어요.",
+      "Ymir era un gigante enorme y temible."
+     ],
+     [
+      "같은 얼음에서 커다란 암소 아우둠라도 나왔어요.",
+      "Del mismo hielo salió también una vaca enorme, Audhumla."
+     ],
+     [
+      "이미르는 아우둠라의 우유를 마시고 살았어요.",
+      "Ymir vivía de la leche de Audhumla."
+     ]
+    ],
+    [
+     [
+      "아우둠라는 짠 얼음을 핥아 먹었어요.",
+      "Audhumla lamía el hielo salado."
+     ],
+     [
+      "첫째 날에는 얼음 밖으로 머리카락이 나왔어요.",
+      "El primer día, del hielo salió un cabello."
+     ],
+     [
+      "둘째 날에는 머리가 나왔어요.",
+      "El segundo día salió una cabeza."
+     ],
+     [
+      "셋째 날에는 남자 한 명이 다 나왔어요.",
+      "El tercer día salió un hombre entero."
+     ],
+     [
+      "그 남자의 이름은 부리였어요.",
+      "Ese hombre se llamaba Buri."
+     ],
+     [
+      "부리는 오딘의 할아버지예요.",
+      "Buri es el abuelo de Odín."
+     ]
+    ],
+    [
+     [
+      "시간이 지나고 부리의 손자 세 명이 태어났어요.",
+      "Pasó el tiempo y nacieron tres nietos de Buri."
+     ],
+     [
+      "오딘과 빌리와 베, 삼 형제였어요.",
+      "Eran tres hermanos: Odín, Vili y Vé."
+     ],
+     [
+      "삼 형제는 힘을 합쳐서 이미르와 싸웠어요.",
+      "Los tres hermanos unieron sus fuerzas y lucharon contra Ymir."
+     ],
+     [
+      "그리고 마침내 이미르를 이겼어요.",
+      "Y por fin vencieron a Ymir."
+     ]
+    ],
+    [
+     [
+      "삼 형제는 이미르의 몸으로 세상을 만들었어요.",
+      "Los tres hermanos hicieron el mundo con el cuerpo de Ymir."
+     ],
+     [
+      "이미르의 살은 땅이 되었어요.",
+      "La carne de Ymir se convirtió en la tierra."
+     ],
+     [
+      "피는 바다가 되었어요.",
+      "La sangre se convirtió en el mar."
+     ],
+     [
+      "뼈는 산이 되었어요.",
+      "Los huesos se convirtieron en las montañas."
+     ],
+     [
+      "그리고 머리뼈는 하늘이 되었어요.",
+      "Y el cráneo se convirtió en el cielo."
+     ],
+     [
+      "조금 무섭지만, 정말 대단한 일이었어요!",
+      "Da un poco de miedo, ¡pero fue algo increíble!"
+     ]
+    ],
+    [
+     [
+      "세상 한가운데에는 커다란 물푸레나무가 자랐어요.",
+      "En el centro del mundo creció un fresno enorme."
+     ],
+     [
+      "이 나무의 이름은 이그드라실이에요.",
+      "Este árbol se llama Yggdrasil."
+     ],
+     [
+      "이그드라실의 가지와 뿌리는 아홉 개의 세상을 이어 주었어요.",
+      "Las ramas y las raíces de Yggdrasil unían los nueve mundos."
+     ]
+    ],
+    [
+     [
+      "어느 날 삼 형제는 바닷가를 걷고 있었어요.",
+      "Un día, los tres hermanos caminaban por la playa."
+     ],
+     [
+      "모래 위에 나무토막 두 개가 있었어요.",
+      "Sobre la arena había dos troncos."
+     ],
+     [
+      "오딘은 나무토막에 숨과 생명을 주었어요.",
+      "Odín les dio a los troncos aliento y vida."
+     ],
+     [
+      "빌리는 생각하는 마음을 주었어요.",
+      "Vili les dio una mente para pensar."
+     ],
+     [
+      "베는 얼굴과 목소리를 주었어요.",
+      "Vé les dio cara y voz."
+     ],
+     [
+      "이렇게 첫 번째 사람들이 태어났어요.",
+      "Así nacieron las primeras personas."
+     ],
+     [
+      "남자는 아스크, 여자는 엠블라였어요.",
+      "El hombre era Ask y la mujer era Embla."
+     ]
+    ],
+    [
+     [
+      "신들은 사람들에게 미드가르드를 주었어요.",
+      "Los dioses les dieron Midgard a las personas."
+     ],
+     [
+      "미드가르드는 “가운데 땅”이라는 뜻이에요.",
+      "Midgard quiere decir «la tierra del medio»."
+     ],
+     [
+      "신들은 하늘 높은 곳에 있는 아스가르드에 살았어요.",
+      "Los dioses vivían en Asgard, en lo alto del cielo."
+     ],
+     [
+      "이렇게 세상이 시작되었어요.",
+      "Así empezó el mundo."
+     ]
+    ]
+   ]
+  }
+ ]
+}

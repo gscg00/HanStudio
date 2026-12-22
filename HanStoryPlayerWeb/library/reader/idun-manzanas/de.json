@@ -1,0 +1,962 @@
+{
+  "id": "idun-manzanas",
+  "lang": "de",
+  "level": "B1",
+  "title": "Iduns Äpfel",
+  "titleEs": "Las manzanas de Idun",
+  "glossary": {
+    "odin": "Odín (el dios principal, padre de los dioses)",
+    "thor": "Thor (dios del trueno, hijo de Odín)",
+    "loki": "Loki (dios bromista y tramposo)",
+    "lokis": "de Loki",
+    "asgard": "Asgard (el mundo de los dioses)",
+    "freyja": "Freyja (diosa del amor y la belleza)",
+    "freyjas": "de Freyja",
+    "jötunheim": "Jötunheim (la tierra de los gigantes)",
+    "der": "el",
+    "die": "la, las, los",
+    "das": "el, lo, eso",
+    "den": "el, los (objeto)",
+    "dem": "el, al",
+    "ein": "un",
+    "eine": "una",
+    "einen": "un (objeto)",
+    "einem": "un, una",
+    "er": "él",
+    "sie": "ella, ellos",
+    "es": "eso, lo",
+    "ich": "yo",
+    "du": "tú",
+    "wir": "nosotros",
+    "ihr": "ustedes",
+    "ihm": "le, a él",
+    "mir": "me, a mí",
+    "sein": "su (de él)",
+    "seine": "su, sus (de él)",
+    "seinem": "su (de él)",
+    "seinen": "su, sus (de él)",
+    "ihre": "su (de ella)",
+    "meinen": "mi",
+    "deine": "tu",
+    "jemand": "alguien",
+    "etwas": "algo",
+    "wer": "quien",
+    "und": "y",
+    "aber": "pero",
+    "oder": "o",
+    "wenn": "si, cuando",
+    "als": "que, como",
+    "wie": "como",
+    "nur": "solo",
+    "nicht": "no",
+    "da": "entonces",
+    "dann": "luego, entonces",
+    "also": "así que",
+    "darum": "por eso",
+    "endlich": "por fin",
+    "sofort": "enseguida",
+    "schnell": "rápido",
+    "sogar": "hasta, incluso",
+    "ohne": "sin",
+    "mit": "con",
+    "von": "de",
+    "aus": "de, desde",
+    "zu": "a, con",
+    "nach": "a, hacia",
+    "in": "en, a",
+    "im": "en el",
+    "am": "en el, junto al",
+    "an": "en, a, junto a",
+    "auf": "sobre, en",
+    "über": "sobre, por",
+    "durch": "por, a través de",
+    "vom": "del",
+    "wieder": "otra vez",
+    "götter": [
+      "dioses",
+      "der Gott"
+    ],
+    "riese": [
+      "gigante",
+      "der Riese"
+    ],
+    "riesen": [
+      "gigantes",
+      "der Riese"
+    ],
+    "feuer": [
+      "fuego",
+      "das Feuer"
+    ],
+    "meer": [
+      "mar",
+      "das Meer"
+    ],
+    "baum": [
+      "árbol",
+      "der Baum"
+    ],
+    "land": [
+      "tierra, país",
+      "das Land"
+    ],
+    "hammer": [
+      "martillo",
+      "der Hammer"
+    ],
+    "haus": [
+      "casa",
+      "das Haus"
+    ],
+    "fleisch": [
+      "carne",
+      "das Fleisch"
+    ],
+    "war": [
+      "era, estaba",
+      "sein"
+    ],
+    "waren": [
+      "eran, estaban",
+      "sein"
+    ],
+    "ist": [
+      "es, está",
+      "sein"
+    ],
+    "hatte": [
+      "tenía",
+      "haben"
+    ],
+    "hatten": [
+      "tenían",
+      "haben"
+    ],
+    "gab": [
+      "dio",
+      "geben"
+    ],
+    "sagte": [
+      "dijo",
+      "sagen"
+    ],
+    "rief": [
+      "gritó",
+      "rufen"
+    ],
+    "ging": [
+      "fue",
+      "gehen"
+    ],
+    "kam": [
+      "llegó, salió",
+      "kommen"
+    ],
+    "nahm": [
+      "tomó",
+      "nehmen"
+    ],
+    "sahen": [
+      "vieron",
+      "sehen"
+    ],
+    "konnte": [
+      "podía, pudo",
+      "können"
+    ],
+    "machten": [
+      "hacían",
+      "machen"
+    ],
+    "wurde": [
+      "se puso, se volvió",
+      "werden"
+    ],
+    "fiel": [
+      "cayó",
+      "fallen"
+    ],
+    "saß": [
+      "estaba sentado",
+      "sitzen"
+    ],
+    "packte": [
+      "agarró",
+      "packen"
+    ],
+    "legten": [
+      "pusieron",
+      "legen"
+    ],
+    "antwortete": [
+      "respondió",
+      "antworten"
+    ],
+    "großen": "grande",
+    "ganzen": "todo, entero",
+    "langen": "largo",
+    "wütend": "enojado, furioso",
+    "riesiger": "enorme",
+    "riesigen": "enormes",
+    "idun": "Idun (diosa que cuida las manzanas de la juventud)",
+    "iduns": "de Idun",
+    "hönir": "Hönir (un dios, compañero de viaje de Odín)",
+    "thjazi": "Thjazi (un gigante que puede volverse águila)",
+    "lebte": [
+      "vivía",
+      "leben"
+    ],
+    "göttin": [
+      "diosa",
+      "die Göttin"
+    ],
+    "korb": [
+      "canasta",
+      "der Korb"
+    ],
+    "voller": "lleno de",
+    "goldener": "de oro",
+    "goldenen": "de oro",
+    "äpfel": [
+      "manzanas",
+      "der Apfel"
+    ],
+    "apfel": [
+      "manzana",
+      "der Apfel"
+    ],
+    "alt": "viejo(s)",
+    "müde": "cansados",
+    "wurden": [
+      "se ponían, se volvieron",
+      "werden"
+    ],
+    "aßen": [
+      "comían",
+      "essen"
+    ],
+    "jung": "joven, jóvenes",
+    "stark": "fuerte(s)",
+    "größte": "el mayor, el más grande",
+    "schatz": [
+      "tesoro",
+      "der Schatz"
+    ],
+    "eines tages": "un día",
+    "reisten": [
+      "viajaban",
+      "reisen"
+    ],
+    "berge": [
+      "montañas",
+      "der Berg"
+    ],
+    "hunger": [
+      "hambre",
+      "der Hunger"
+    ],
+    "kochten": [
+      "cocinaron",
+      "kochen"
+    ],
+    "ochsen": [
+      "buey",
+      "der Ochse"
+    ],
+    "einfach": "simplemente",
+    "gar": "cocido (gar werden: cocerse)",
+    "hörten": [
+      "oyeron",
+      "hören"
+    ],
+    "stimme": [
+      "voz",
+      "die Stimme"
+    ],
+    "über sich": "encima de ellos",
+    "oben": "arriba",
+    "adler": [
+      "águila",
+      "der Adler"
+    ],
+    "gebt": [
+      "¡denme! (ustedes)",
+      "geben"
+    ],
+    "teil": [
+      "parte",
+      "der Teil"
+    ],
+    "wird": [
+      "se pondrá (gar wird: se cocerá)",
+      "werden"
+    ],
+    "euer": "su (de ustedes)",
+    "einverstanden": "de acuerdo",
+    "doch": "pero, sin embargo",
+    "flog": [
+      "voló",
+      "fliegen"
+    ],
+    "herunter": "hacia abajo (herunterfliegen: bajar volando)",
+    "nahm sich": [
+      "se llevó, se sirvió",
+      "sich nehmen"
+    ],
+    "fast": "casi",
+    "schlug": [
+      "golpeó (schlagen nach: tirar un golpe a)",
+      "schlagen"
+    ],
+    "stock": [
+      "palo",
+      "der Stock"
+    ],
+    "blieb": [
+      "se quedó (hängen bleiben: quedarse pegado)",
+      "bleiben"
+    ],
+    "blieben": [
+      "se quedaron",
+      "bleiben"
+    ],
+    "hängen": "pegado, colgado (hängen bleiben: quedarse pegado)",
+    "hände": [
+      "manos",
+      "die Hand"
+    ],
+    "flog los": [
+      "echó a volar",
+      "losfliegen"
+    ],
+    "zog": [
+      "arrastró, jaló",
+      "ziehen"
+    ],
+    "steine": [
+      "piedras",
+      "der Stein"
+    ],
+    "bäume": [
+      "árboles",
+      "der Baum"
+    ],
+    "hilfe": "¡auxilio!",
+    "lass mich los": [
+      "¡suéltame!",
+      "loslassen"
+    ],
+    "schrie": [
+      "gritó",
+      "schreien"
+    ],
+    "bringst": [
+      "traes",
+      "bringen"
+    ],
+    "versprach": [
+      "prometió",
+      "versprechen"
+    ],
+    "ließ ihn frei": [
+      "lo soltó",
+      "freilassen"
+    ],
+    "in wirklichkeit": "en realidad",
+    "zurück": "de vuelta",
+    "habe": [
+      "he (auxiliar)",
+      "haben"
+    ],
+    "wald": [
+      "bosque",
+      "der Wald"
+    ],
+    "gefunden": [
+      "encontrado",
+      "finden"
+    ],
+    "noch schönere": "todavía más bonitas",
+    "trägt": [
+      "da (frutos), lleva",
+      "tragen"
+    ],
+    "komm mit": [
+      "ven conmigo",
+      "mitkommen"
+    ],
+    "bring": [
+      "trae",
+      "bringen"
+    ],
+    "können": [
+      "podemos",
+      "können"
+    ],
+    "vergleichen": "comparar",
+    "neugierig": "curiosa",
+    "folgte": [
+      "siguió",
+      "folgen"
+    ],
+    "hinaus": "hacia fuera (aus … hinaus: fuera de)",
+    "wartete": [
+      "esperaba",
+      "warten"
+    ],
+    "schon": "ya",
+    "krallen": [
+      "garras",
+      "die Kralle"
+    ],
+    "allein": "sola, solo",
+    "ging allein zurück": [
+      "regresó solo",
+      "zurückgehen"
+    ],
+    "niemandem": "a nadie",
+    "haare": [
+      "pelo, cabellos",
+      "das Haar"
+    ],
+    "grau": "gris",
+    "gesichter": [
+      "caras",
+      "das Gesicht"
+    ],
+    "bekamen": [
+      "recibieron, les salieron",
+      "bekommen"
+    ],
+    "falten": [
+      "arrugas",
+      "die Falte"
+    ],
+    "rücken": [
+      "espaldas",
+      "der Rücken"
+    ],
+    "krumm": "encorvado, chueco",
+    "kaum noch": "apenas ya",
+    "heben": "levantar",
+    "rief alle götter zusammen": [
+      "reunió a todos los dioses",
+      "zusammenrufen"
+    ],
+    "wo": "dónde",
+    "hat": [
+      "ha (auxiliar)",
+      "haben"
+    ],
+    "zuletzt": "por última vez",
+    "gesehen": [
+      "visto",
+      "sehen"
+    ],
+    "gegangen": [
+      "ido",
+      "gehen"
+    ],
+    "packten": [
+      "agarraron",
+      "packen"
+    ],
+    "stirbst": [
+      "mueres",
+      "sterben"
+    ],
+    "riefen": [
+      "gritaron",
+      "rufen"
+    ],
+    "bekam große angst": "se asustó mucho",
+    "schon gut": "¡ya, está bien!",
+    "hole": [
+      "traigo (zurückholen: traer de vuelta)",
+      "zurückholen"
+    ],
+    "dafür": "para eso",
+    "brauche": [
+      "necesito",
+      "brauchen"
+    ],
+    "falkenkleid": [
+      "traje de halcón (traje de plumas para volar)",
+      "das Falkenkleid"
+    ],
+    "falke": [
+      "halcón",
+      "der Falke"
+    ],
+    "falken": [
+      "halcón",
+      "der Falke"
+    ],
+    "hatte glück": "tuvo suerte",
+    "boot": [
+      "barca",
+      "das Boot"
+    ],
+    "verwandelte": [
+      "convirtió",
+      "verwandeln"
+    ],
+    "nuss": [
+      "nuez",
+      "die Nuss"
+    ],
+    "so schnell er konnte": "lo más rápido que pudo",
+    "davon": "(davonfliegen: irse volando)",
+    "nach hause": "a casa",
+    "weg": "ido, ya no estaba",
+    "adlerkleid": [
+      "traje de águila",
+      "das Adlerkleid"
+    ],
+    "hinterher": "detrás (hinterherfliegen: volar detrás de)",
+    "flügel": [
+      "alas",
+      "der Flügel"
+    ],
+    "sturm": [
+      "tormenta",
+      "der Sturm"
+    ],
+    "kam immer näher": "se acercaba cada vez más",
+    "mauer": [
+      "muralla",
+      "die Mauer"
+    ],
+    "kommen": "venir",
+    "haufen": [
+      "montón",
+      "der Haufen"
+    ],
+    "holz": [
+      "leña, madera",
+      "das Holz"
+    ],
+    "landete": [
+      "aterrizó",
+      "landen"
+    ],
+    "sicher": "a salvo",
+    "zündeten": [
+      "prendieron (con «an»: anzünden)",
+      "anzünden"
+    ],
+    "nicht mehr": "ya no",
+    "bremsen": "frenar",
+    "mitten ins": "directo al, en medio del",
+    "federn": [
+      "plumas",
+      "die Feder"
+    ],
+    "brannten": [
+      "ardieron",
+      "brennen"
+    ],
+    "boden": [
+      "suelo",
+      "der Boden"
+    ],
+    "besiegten": [
+      "vencieron",
+      "besiegen"
+    ],
+    "allen": "a todos",
+    "göttern": [
+      "dioses",
+      "der Gott"
+    ],
+    "kann": [
+      "puedo",
+      "können"
+    ],
+    "tat so, als wäre nichts passiert": "hizo como si no hubiera pasado nada"
+  },
+  "chapters": [
+    {
+      "title": "Der hungrige Adler",
+      "paragraphs": [
+        [
+          [
+            "In Asgard lebte die Göttin Idun.",
+            "En Asgard vivía la diosa Idun."
+          ],
+          [
+            "Sie hatte einen Korb voller goldener Äpfel.",
+            "Tenía una canasta llena de manzanas de oro."
+          ],
+          [
+            "Wenn die Götter alt und müde wurden, aßen sie einen Apfel von Idun.",
+            "Cuando los dioses se ponían viejos y cansados, se comían una manzana de Idun.",
+            {
+              "wenn": "cuando",
+              "wurden": [
+                "se ponían",
+                "werden"
+              ]
+            }
+          ],
+          [
+            "Dann waren sie sofort wieder jung und stark.",
+            "Entonces volvían a ser jóvenes y fuertes al instante."
+          ],
+          [
+            "Darum waren Iduns Äpfel der größte Schatz der Götter.",
+            "Por eso las manzanas de Idun eran el mayor tesoro de los dioses.",
+            {
+              "waren": [
+                "eran",
+                "sein"
+              ]
+            }
+          ]
+        ],
+        [
+          [
+            "Eines Tages reisten Odin, Loki und Hönir durch die Berge.",
+            "Un día, Odín, Loki y Hönir viajaban por las montañas."
+          ],
+          [
+            "Sie hatten Hunger, also kochten sie einen Ochsen über dem Feuer.",
+            "Tenían hambre, así que cocinaron un buey sobre el fuego."
+          ],
+          [
+            "Aber das Fleisch wurde einfach nicht gar.",
+            "Pero la carne simplemente no se cocía."
+          ],
+          [
+            "Da hörten sie eine Stimme über sich.",
+            "Entonces oyeron una voz encima de ellos.",
+            {
+              "da": "entonces"
+            }
+          ],
+          [
+            "Oben im Baum saß ein riesiger Adler.",
+            "Arriba, en el árbol, estaba sentada un águila enorme.",
+            {
+              "saß": [
+                "estaba posada",
+                "sitzen"
+              ]
+            }
+          ],
+          [
+            "„Gebt mir meinen Teil vom Ochsen“, sagte der Adler, „dann wird euer Fleisch gar.“",
+            "«Denme mi parte del buey», dijo el águila, «y su carne se cocerá.»",
+            {
+              "dann": "y entonces"
+            }
+          ],
+          [
+            "Die Götter waren einverstanden.",
+            "Los dioses estuvieron de acuerdo.",
+            {
+              "waren": [
+                "estuvieron",
+                "sein"
+              ]
+            }
+          ]
+        ],
+        [
+          [
+            "Doch der Adler flog herunter und nahm sich fast den ganzen Ochsen.",
+            "Pero el águila bajó volando y se llevó casi todo el buey."
+          ],
+          [
+            "Loki wurde wütend und schlug mit einem langen Stock nach ihm.",
+            "Loki se enojó y le dio un golpe con un palo largo."
+          ],
+          [
+            "Aber der Stock blieb am Adler hängen, und Lokis Hände blieben am Stock hängen!",
+            "¡Pero el palo se quedó pegado al águila, y las manos de Loki se quedaron pegadas al palo!"
+          ],
+          [
+            "Der Adler flog los und zog Loki über Steine und Bäume.",
+            "El águila echó a volar y arrastró a Loki sobre piedras y árboles.",
+            {
+              "über": "por encima de, sobre"
+            }
+          ],
+          [
+            "„Hilfe! Lass mich los!“, schrie Loki.",
+            "«¡Auxilio! ¡Suéltame!», gritó Loki."
+          ],
+          [
+            "„Nur wenn du mir Idun und ihre Äpfel bringst“, antwortete der Adler.",
+            "«Solo si me traes a Idun y sus manzanas», respondió el águila."
+          ],
+          [
+            "Loki versprach es, und der Adler ließ ihn frei.",
+            "Loki se lo prometió, y el águila lo soltó.",
+            {
+              "es": "lo"
+            }
+          ],
+          [
+            "Der Adler war in Wirklichkeit der Riese Thjazi.",
+            "El águila era en realidad el gigante Thjazi."
+          ]
+        ]
+      ]
+    },
+    {
+      "title": "Ein Trick im Wald",
+      "paragraphs": [
+        [
+          [
+            "Zurück in Asgard ging Loki zu Idun.",
+            "De vuelta en Asgard, Loki fue a ver a Idun.",
+            {
+              "zu": "a ver a, con"
+            }
+          ],
+          [
+            "„Idun, ich habe im Wald einen Baum gefunden, der noch schönere Äpfel trägt als deine!",
+            "«Idun, encontré en el bosque un árbol que da manzanas todavía más bonitas que las tuyas.",
+            {
+              "der": "que"
+            }
+          ],
+          [
+            "Komm mit und bring deine Äpfel mit, dann können wir sie vergleichen.“",
+            "Ven conmigo y trae tus manzanas, así podemos compararlas.»",
+            {
+              "mit": "(parte de «mitbringen»: traer contigo)",
+              "dann": "así, entonces"
+            }
+          ],
+          [
+            "Idun war neugierig und folgte ihm aus Asgard hinaus.",
+            "Idun tenía curiosidad y lo siguió fuera de Asgard.",
+            {
+              "ihm": "lo (a él)",
+              "aus": "de, fuera de"
+            }
+          ]
+        ],
+        [
+          [
+            "Im Wald wartete schon der Adler.",
+            "En el bosque ya esperaba el águila."
+          ],
+          [
+            "Er packte Idun mit seinen Krallen und flog mit ihr nach Jötunheim, in sein Haus im Land der Riesen.",
+            "Agarró a Idun con sus garras y voló con ella a Jötunheim, a su casa en la tierra de los gigantes.",
+            {
+              "mit": "con",
+              "ihr": "ella"
+            }
+          ],
+          [
+            "Loki ging allein zurück und sagte niemandem etwas.",
+            "Loki regresó solo y no le dijo nada a nadie."
+          ]
+        ],
+        [
+          [
+            "Ohne Iduns Äpfel wurden die Götter schnell alt.",
+            "Sin las manzanas de Idun, los dioses envejecieron rápido.",
+            {
+              "wurden": [
+                "se volvieron (alt werden: envejecer)",
+                "werden"
+              ]
+            }
+          ],
+          [
+            "Ihre Haare wurden grau, ihre Gesichter bekamen Falten, und ihre Rücken wurden krumm.",
+            "Su pelo se puso gris, sus caras se llenaron de arrugas y sus espaldas se encorvaron.",
+            {
+              "ihre": "su, sus (de ellos)",
+              "wurden": [
+                "se pusieron, se volvieron",
+                "werden"
+              ]
+            }
+          ],
+          [
+            "Sogar Thor konnte seinen Hammer kaum noch heben.",
+            "Hasta Thor apenas podía levantar su martillo."
+          ],
+          [
+            "Odin rief alle Götter zusammen. „Wo ist Idun? Wer hat sie zuletzt gesehen?“",
+            "Odín reunió a todos los dioses. «¿Dónde está Idun? ¿Quién la vio por última vez?»"
+          ],
+          [
+            "Jemand hatte gesehen, wie sie mit Loki aus Asgard gegangen war.",
+            "Alguien había visto cómo se iba de Asgard con Loki.",
+            {
+              "wie": "cómo",
+              "hatte": [
+                "había (auxiliar)",
+                "haben"
+              ],
+              "war": [
+                "(auxiliar: se había ido)",
+                "sein"
+              ]
+            }
+          ]
+        ],
+        [
+          [
+            "Die Götter packten Loki. „Bring Idun zurück, oder du stirbst!“, riefen sie.",
+            "Los dioses agarraron a Loki. «¡Trae de vuelta a Idun, o te mueres!», gritaron.",
+            {
+              "zurück": "(zurückbringen: traer de vuelta)",
+              "oder": "o"
+            }
+          ],
+          [
+            "Loki bekam große Angst. „Schon gut, schon gut! Ich hole sie zurück.",
+            "Loki se asustó mucho. «¡Ya, ya! La traigo de vuelta."
+          ],
+          [
+            "Aber dafür brauche ich Freyjas Falkenkleid.“",
+            "Pero para eso necesito el traje de halcón de Freyja.»"
+          ]
+        ]
+      ]
+    },
+    {
+      "title": "Der Falke und der Adler",
+      "paragraphs": [
+        [
+          [
+            "Freyja gab ihm das Falkenkleid, und Loki flog als Falke nach Jötunheim.",
+            "Freyja le dio el traje de halcón, y Loki voló a Jötunheim convertido en halcón.",
+            {
+              "als": "como, convertido en"
+            }
+          ],
+          [
+            "Er hatte Glück: Thjazi war mit seinem Boot auf dem Meer, und Idun war allein im Haus.",
+            "Tuvo suerte: Thjazi estaba en el mar con su barca, e Idun estaba sola en la casa."
+          ],
+          [
+            "Loki verwandelte Idun in eine Nuss, nahm sie in seine Krallen und flog so schnell er konnte davon.",
+            "Loki convirtió a Idun en una nuez, la tomó con sus garras y se fue volando lo más rápido que pudo.",
+            {
+              "in": "en",
+              "flog": [
+                "se fue volando (con «davon»)",
+                "davonfliegen"
+              ]
+            }
+          ]
+        ],
+        [
+          [
+            "Als Thjazi nach Hause kam, war Idun weg.",
+            "Cuando Thjazi llegó a casa, Idun ya no estaba.",
+            {
+              "als": "cuando",
+              "kam": [
+                "llegó",
+                "kommen"
+              ]
+            }
+          ],
+          [
+            "Er zog sein Adlerkleid an und flog dem Falken hinterher.",
+            "Se puso su traje de águila y voló detrás del halcón.",
+            {
+              "zog": [
+                "se puso (con «an»)",
+                "anziehen"
+              ],
+              "an": "(parte de «anziehen»: ponerse)",
+              "dem": "al"
+            }
+          ],
+          [
+            "Seine riesigen Flügel machten einen Sturm, und er kam immer näher.",
+            "Sus alas enormes hacían una tormenta, y se acercaba cada vez más.",
+            {
+              "machten": [
+                "hacían",
+                "machen"
+              ]
+            }
+          ]
+        ],
+        [
+          [
+            "Von der Mauer von Asgard sahen die Götter den Falken und den Adler kommen.",
+            "Desde la muralla de Asgard, los dioses vieron venir al halcón y al águila."
+          ],
+          [
+            "Schnell legten sie einen großen Haufen Holz an die Mauer.",
+            "Rápido pusieron un gran montón de leña junto a la muralla.",
+            {
+              "an": "junto a"
+            }
+          ],
+          [
+            "Der Falke flog über die Mauer und landete sicher in Asgard.",
+            "El halcón voló por encima de la muralla y aterrizó a salvo en Asgard.",
+            {
+              "über": "por encima de"
+            }
+          ],
+          [
+            "Sofort zündeten die Götter das Holz an.",
+            "Enseguida los dioses le prendieron fuego a la leña.",
+            {
+              "an": "(parte de «anzünden»: prender fuego)"
+            }
+          ],
+          [
+            "Der Adler konnte nicht mehr bremsen und flog mitten ins Feuer.",
+            "El águila ya no pudo frenar y voló directo al fuego."
+          ],
+          [
+            "Seine Federn brannten, er fiel auf den Boden, und die Götter besiegten den Riesen.",
+            "Sus plumas ardieron, cayó al suelo, y los dioses vencieron al gigante.",
+            {
+              "riesen": [
+                "gigante",
+                "der Riese"
+              ]
+            }
+          ]
+        ],
+        [
+          [
+            "Loki verwandelte die Nuss wieder in Idun.",
+            "Loki volvió a convertir la nuez en Idun.",
+            {
+              "in": "en"
+            }
+          ],
+          [
+            "Idun gab allen Göttern einen goldenen Apfel, und sie wurden wieder jung und stark.",
+            "Idun les dio a todos los dioses una manzana de oro, y volvieron a ser jóvenes y fuertes.",
+            {
+              "wurden": [
+                "volvieron a ser",
+                "werden"
+              ]
+            }
+          ],
+          [
+            "„Endlich kann ich meinen Hammer wieder heben!“, rief Thor.",
+            "«¡Por fin puedo volver a levantar mi martillo!», gritó Thor.",
+            {
+              "wieder": "otra vez (volver a)"
+            }
+          ],
+          [
+            "Und Loki? Er tat so, als wäre nichts passiert.",
+            "¿Y Loki? Hizo como si no hubiera pasado nada."
+          ]
+        ]
+      ]
+    }
+  ]
+}

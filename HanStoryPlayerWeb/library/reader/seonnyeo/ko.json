@@ -1,0 +1,988 @@
+{
+ "id": "seonnyeo",
+ "lang": "ko",
+ "level": "A2",
+ "title": "선녀와 나무꾼",
+ "titleEs": "El leñador y el hada",
+ "glossary": {
+  "옛날 옛적에": "érase una vez",
+  "깊은 산속에": [
+   "en lo profundo de las montañas",
+   "깊다 + 산속 + 에"
+  ],
+  "나무꾼이": [
+   "el leñador (sujeto)",
+   "나무꾼 + 이"
+  ],
+  "나무꾼은": [
+   "el leñador (tema)",
+   "나무꾼 + 은"
+  ],
+  "나무꾼에게": [
+   "al leñador",
+   "나무꾼 + 에게"
+  ],
+  "나무꾼과": [
+   "con el leñador",
+   "나무꾼 + 과"
+  ],
+  "살았어요": [
+   "vivía",
+   "살다"
+  ],
+  "늙은": [
+   "anciano, viejo",
+   "늙다"
+  ],
+  "어머니와": [
+   "con su madre",
+   "어머니 + 와"
+  ],
+  "어머니를": [
+   "a su madre (objeto)",
+   "어머니 + 를"
+  ],
+  "어머니는": [
+   "la madre (tema)",
+   "어머니 + 는"
+  ],
+  "어머니가": [
+   "la madre (sujeto)",
+   "어머니 + 가"
+  ],
+  "둘이서": "los dos solos",
+  "가난했지만": [
+   "era pobre, pero",
+   "가난하다 + 지만"
+  ],
+  "마음이 착했어요": [
+   "tenía buen corazón",
+   "마음 + 이 + 착하다"
+  ],
+  "어느 날": "un día",
+  "어느 날 밤": "una noche",
+  "산에서": [
+   "en la montaña",
+   "산 + 에서"
+  ],
+  "나무를 하고 있었어요": [
+   "estaba cortando leña",
+   "나무를 하다 + 고 있다"
+  ],
+  "그때": "en ese momento; entonces",
+  "사슴": "ciervo",
+  "한 마리가": [
+   "uno (animal, sujeto)",
+   "한 + 마리 + 가"
+  ],
+  "급하게": [
+   "a toda prisa",
+   "급하다 + 게"
+  ],
+  "뛰어왔어요": [
+   "llegó corriendo",
+   "뛰다 + 어 오다"
+  ],
+  "살려 주세요": [
+   "¡sálveme!",
+   "살리다 + 어 주다"
+  ],
+  "사냥꾼이": [
+   "el cazador (sujeto)",
+   "사냥꾼 + 이"
+  ],
+  "사냥꾼은": [
+   "el cazador (tema)",
+   "사냥꾼 + 은"
+  ],
+  "저를": [
+   "a mí (objeto, humilde)",
+   "저 + 를"
+  ],
+  "쫓아와요": [
+   "me persigue",
+   "쫓다 + 아 오다"
+  ],
+  "사슴을": [
+   "al ciervo (objeto)",
+   "사슴 + 을"
+  ],
+  "사슴이": [
+   "el ciervo (sujeto)",
+   "사슴 + 이"
+  ],
+  "나무 뒤에": [
+   "detrás de un árbol",
+   "나무 + 뒤 + 에"
+  ],
+  "숨겨 주었어요": [
+   "lo escondió (para ayudarlo)",
+   "숨기다 + 어 주다"
+  ],
+  "곧": "pronto",
+  "와서": [
+   "vino y…",
+   "오다 + 아서"
+  ],
+  "물었어요": [
+   "preguntó",
+   "묻다"
+  ],
+  "못 봤어요": [
+   "¿no vio?",
+   "못 + 보다"
+  ],
+  "저쪽으로": [
+   "por allá",
+   "저쪽 + 으로"
+  ],
+  "갔어요": [
+   "fue",
+   "가다"
+  ],
+  "달려갔어요": [
+   "se fue corriendo",
+   "달려가다"
+  ],
+  "고마워서": [
+   "agradecido",
+   "고맙다 + 어서"
+  ],
+  "말했어요": [
+   "dijo",
+   "말하다"
+  ],
+  "산 위에": [
+   "en lo alto de la montaña",
+   "산 + 위 + 에"
+  ],
+  "작은": [
+   "pequeño",
+   "작다"
+  ],
+  "연못이": [
+   "un estanque (sujeto)",
+   "연못 + 이"
+  ],
+  "연못에": [
+   "al estanque",
+   "연못 + 에"
+  ],
+  "있어요": [
+   "hay",
+   "있다"
+  ],
+  "보름달이 뜨는 밤에": [
+   "en las noches de luna llena",
+   "보름달 + 이 + 뜨다 + 밤 + 에"
+  ],
+  "보름달이 뜬 밤에": [
+   "una noche de luna llena",
+   "보름달 + 이 + 뜨다 + 밤 + 에"
+  ],
+  "하늘에서": [
+   "del cielo",
+   "하늘 + 에서"
+  ],
+  "선녀들이": [
+   "las hadas (sujeto)",
+   "선녀 + 들 + 이"
+  ],
+  "선녀들은": [
+   "las hadas (tema)",
+   "선녀 + 들 + 은"
+  ],
+  "내려와요": [
+   "bajan",
+   "내려오다"
+  ],
+  "거기에서": [
+   "allí",
+   "거기 + 에서"
+  ],
+  "목욕을 해요": [
+   "se bañan",
+   "목욕을 하다"
+  ],
+  "목욕을 하고 있었어요": [
+   "se estaban bañando",
+   "목욕을 하다 + 고 있다"
+  ],
+  "선녀 옷 하나를": [
+   "uno de los vestidos de las hadas (objeto)",
+   "선녀 + 옷 + 하나 + 를"
+  ],
+  "숨기세요": [
+   "esconda (cortés)",
+   "숨기다 + 세요"
+  ],
+  "옷이 없으면": [
+   "si no tiene su vestido",
+   "옷 + 이 + 없다 + 으면"
+  ],
+  "옷이 없어서": [
+   "porque no tenía su vestido",
+   "옷 + 이 + 없다 + 어서"
+  ],
+  "그 선녀는": [
+   "esa hada (tema)",
+   "그 + 선녀 + 는"
+  ],
+  "그 선녀와": [
+   "con esa hada",
+   "그 + 선녀 + 와"
+  ],
+  "하늘로": [
+   "al cielo",
+   "하늘 + 로"
+  ],
+  "못 올라가요": [
+   "no puede subir",
+   "못 + 올라가다"
+  ],
+  "결혼하세요": [
+   "cásese",
+   "결혼하다 + 세요"
+  ],
+  "하지만": "pero",
+  "아이 셋을 낳기 전에는": [
+   "antes de tener tres hijos",
+   "아이 + 셋 + 을 + 낳다 + 기 전에 + 는"
+  ],
+  "옷을": [
+   "el vestido (objeto)",
+   "옷 + 을"
+  ],
+  "절대": "nunca, de ninguna manera",
+  "보여 주지 마세요": [
+   "no se lo enseñe",
+   "보이다 + 어 주다 + 지 말다"
+  ],
+  "정말": "de verdad",
+  "아름다운": [
+   "hermoso",
+   "아름답다"
+  ],
+  "조용히": "en silencio",
+  "날개옷 하나를": [
+   "un vestido de plumas (objeto)",
+   "날개옷 + 하나 + 를"
+  ],
+  "날개옷을": [
+   "el vestido de plumas (objeto)",
+   "날개옷 + 을"
+  ],
+  "숨겼어요": [
+   "escondió",
+   "숨기다"
+  ],
+  "목욕이 끝나고": [
+   "al terminar el baño",
+   "목욕 + 이 + 끝나다 + 고"
+  ],
+  "입었어요": [
+   "se puso",
+   "입다"
+  ],
+  "그리고": "y",
+  "날아 올라갔어요": [
+   "subieron volando",
+   "날다 + 아 + 올라가다"
+  ],
+  "막내 선녀는": [
+   "el hada más joven (tema)",
+   "막내 + 선녀 + 는"
+  ],
+  "울었어요": [
+   "lloró, lloraba",
+   "울다"
+  ],
+  "선녀에게": [
+   "al hada",
+   "선녀 + 에게"
+  ],
+  "다가가서": [
+   "se acercó y…",
+   "다가가다 + 아서"
+  ],
+  "울지 마세요": [
+   "no llore",
+   "울다 + 지 말다"
+  ],
+  "우리 집에": [
+   "a nuestra casa, a mi casa",
+   "우리 + 집 + 에"
+  ],
+  "같이 가요": [
+   "vamos juntos",
+   "같이 + 가다"
+  ],
+  "선녀는": [
+   "el hada (tema)",
+   "선녀 + 는"
+  ],
+  "선녀가": [
+   "el hada (sujeto)",
+   "선녀 + 가"
+  ],
+  "결혼했어요": [
+   "se casó",
+   "결혼하다"
+  ],
+  "몇 년 후에": "unos años después",
+  "아이가 둘": [
+   "dos hijos (sujeto)",
+   "아이 + 가 + 둘"
+  ],
+  "태어났어요": [
+   "nacieron",
+   "태어나다"
+  ],
+  "가족은": [
+   "la familia (tema)",
+   "가족 + 은"
+  ],
+  "행복하게": [
+   "felizmente",
+   "행복하다 + 게"
+  ],
+  "가끔": "a veces",
+  "하늘을": [
+   "el cielo (objeto)",
+   "하늘 + 을"
+  ],
+  "보면서": [
+   "mirando",
+   "보다 + 면서"
+  ],
+  "한숨을 쉬었어요": [
+   "suspiraba",
+   "한숨을 쉬다"
+  ],
+  "부탁했어요": [
+   "pidió",
+   "부탁하다"
+  ],
+  "제": [
+   "mi (humilde)",
+   "저 + 의"
+  ],
+  "한 번만": "solo una vez",
+  "보고 싶어요": [
+   "quiero ver",
+   "보다 + 고 싶다"
+  ],
+  "아내가 불쌍했어요": [
+   "sintió lástima por su esposa",
+   "아내 + 가 + 불쌍하다"
+  ],
+  "아이가 둘이니까": [
+   "como ya hay dos hijos",
+   "아이 + 가 + 둘 + 이다 + 니까"
+  ],
+  "괜찮겠지": [
+   "seguro que no pasa nada",
+   "괜찮다 + 겠 + 지"
+  ],
+  "숨긴": [
+   "escondido",
+   "숨기다"
+  ],
+  "꺼내 주었어요": [
+   "lo sacó y se lo dio",
+   "꺼내다 + 어 주다"
+  ],
+  "두 아이를": [
+   "a los dos niños (objeto)",
+   "두 + 아이 + 를"
+  ],
+  "양팔에": [
+   "en ambos brazos",
+   "양팔 + 에"
+  ],
+  "안았어요": [
+   "abrazó, tomó en brazos",
+   "안다"
+  ],
+  "훨훨": "(volar) alto y ligero",
+  "날아갔어요": [
+   "se fue volando",
+   "날아가다"
+  ],
+  "며칠 후에": "unos días después",
+  "그 사슴이": [
+   "aquel ciervo (sujeto)",
+   "그 + 사슴 + 이"
+  ],
+  "다시": "otra vez, de nuevo",
+  "나타났어요": [
+   "apareció",
+   "나타나다"
+  ],
+  "이제": "ahora, ya",
+  "내려오지 않아요": [
+   "no bajan",
+   "내려오다 + 지 않다"
+  ],
+  "대신": "en su lugar",
+  "두레박을": [
+   "un cubo (objeto)",
+   "두레박 + 을"
+  ],
+  "내려서": [
+   "bajan y…",
+   "내리다 + 어서"
+  ],
+  "물을": [
+   "agua (objeto)",
+   "물 + 을"
+  ],
+  "길어요": [
+   "sacan (agua de un pozo)",
+   "긷다"
+  ],
+  "그 두레박을 타고": [
+   "subiéndose a ese cubo",
+   "그 + 두레박 + 을 + 타다 + 고"
+  ],
+  "올라가세요": [
+   "suba",
+   "올라가다 + 세요"
+  ],
+  "가서": [
+   "fue y…",
+   "가다 + 아서"
+  ],
+  "기다렸어요": [
+   "esperó",
+   "기다리다"
+  ],
+  "커다란": [
+   "enorme",
+   "커다랗다"
+  ],
+  "두레박이": [
+   "un cubo (sujeto)",
+   "두레박 + 이"
+  ],
+  "두레박은": [
+   "el cubo (tema)",
+   "두레박 + 은"
+  ],
+  "내려왔어요": [
+   "bajó",
+   "내려오다"
+  ],
+  "버리고": [
+   "tiró y…",
+   "버리다 + 고"
+  ],
+  "두레박에 탔어요": [
+   "se subió al cubo",
+   "두레박 + 에 + 타다"
+  ],
+  "하늘 높이": "muy alto, hasta el cielo",
+  "올라갔어요": [
+   "subió",
+   "올라가다"
+  ],
+  "하늘나라에서": [
+   "en el reino del cielo",
+   "하늘나라 + 에서"
+  ],
+  "아내와": [
+   "a su esposa y",
+   "아내 + 와"
+  ],
+  "아이들을": [
+   "a los hijos (objeto)",
+   "아이 + 들 + 을"
+  ],
+  "만났어요": [
+   "se encontró con",
+   "만나다"
+  ],
+  "함께": "juntos",
+  "살게 되었어요": [
+   "llegaron a vivir",
+   "살다 + 게 되다"
+  ],
+  "땅에": [
+   "en la tierra; a la tierra",
+   "땅 + 에"
+  ],
+  "계신": [
+   "que estaba (honorífico)",
+   "계시다"
+  ],
+  "늘": "siempre",
+  "걱정되었어요": [
+   "le preocupaba",
+   "걱정되다"
+  ],
+  "하늘의": [
+   "del cielo",
+   "하늘 + 의"
+  ],
+  "말을": [
+   "un caballo (objeto)",
+   "말 + 을"
+  ],
+  "주면서": [
+   "dándole",
+   "주다 + 면서"
+  ],
+  "이 말을 타고": [
+   "montando este caballo",
+   "이 + 말 + 을 + 타다 + 고"
+  ],
+  "만나고 오세요": [
+   "vaya a ver(la) y vuelva",
+   "만나다 + 고 오다 + 세요"
+  ],
+  "그런데": "pero",
+  "말에서": [
+   "del caballo",
+   "말 + 에서"
+  ],
+  "내리면 안 돼요": [
+   "no debe bajarse",
+   "내리다 + 면 안 되다"
+  ],
+  "발이": [
+   "los pies (sujeto)",
+   "발 + 이"
+  ],
+  "닿으면": [
+   "si tocan",
+   "닿다 + 으면"
+  ],
+  "올라올 수 없어요": [
+   "no podrá volver a subir",
+   "올라오다 + ㄹ 수 없다"
+  ],
+  "아들을": [
+   "a su hijo (objeto)",
+   "아들 + 을"
+  ],
+  "보고": [
+   "al ver",
+   "보다 + 고"
+  ],
+  "아주": "muy",
+  "기뻐했어요": [
+   "se alegró",
+   "기뻐하다"
+  ],
+  "네가": [
+   "tú (sujeto)",
+   "너 + 가"
+  ],
+  "좋아하는": [
+   "que te gusta",
+   "좋아하다"
+  ],
+  "호박죽을": [
+   "sopa de calabaza (objeto)",
+   "호박죽 + 을"
+  ],
+  "끓였다": [
+   "hice, preparé (habla de madre)",
+   "끓이다"
+  ],
+  "먹고 가거라": [
+   "cómela antes de irte",
+   "먹다 + 고 가다 + 거라"
+  ],
+  "말 위에서": [
+   "sobre el caballo",
+   "말 + 위 + 에서"
+  ],
+  "뜨거운": [
+   "caliente",
+   "뜨겁다"
+  ],
+  "죽": "sopa (de arroz o calabaza)",
+  "그릇을": [
+   "el plato, el tazón (objeto)",
+   "그릇 + 을"
+  ],
+  "받았어요": [
+   "recibió",
+   "받다"
+  ],
+  "죽이": [
+   "la sopa (sujeto)",
+   "죽 + 이"
+  ],
+  "말의": [
+   "del caballo",
+   "말 + 의"
+  ],
+  "등에": [
+   "en el lomo",
+   "등 + 에"
+  ],
+  "쏟아졌어요": [
+   "se derramó",
+   "쏟아지다"
+  ],
+  "말은": [
+   "el caballo (tema)",
+   "말 + 은"
+  ],
+  "깜짝 놀라서": [
+   "se asustó mucho y…",
+   "깜짝 + 놀라다 + 아서"
+  ],
+  "뛰었어요": [
+   "saltó",
+   "뛰다"
+  ],
+  "떨어졌어요": [
+   "cayó",
+   "떨어지다"
+  ],
+  "혼자": "solo",
+  "올라가 버렸어요": [
+   "se fue para arriba (sin remedio)",
+   "올라가다 + 아 버리다"
+  ],
+  "다시는": "nunca más",
+  "하늘에": [
+   "al cielo",
+   "하늘 + 에"
+  ],
+  "갈 수 없었어요": [
+   "no pudo ir",
+   "가다 + ㄹ 수 없다"
+  ],
+  "매일": "todos los días",
+  "결국": "al final",
+  "수탉이 되었어요": [
+   "se convirtió en un gallo",
+   "수탉 + 이 되다"
+  ],
+  "그래서": "por eso",
+  "지금도": "aún hoy",
+  "수탉은": [
+   "el gallo (tema)",
+   "수탉 + 은"
+  ],
+  "지붕에": [
+   "al techo",
+   "지붕 + 에"
+  ],
+  "올라가서": [
+   "sube y…",
+   "올라가다 + 아서"
+  ],
+  "울어요": [
+   "canta (el gallo)",
+   "울다"
+  ]
+ },
+ "chapters": [
+  {
+   "title": "",
+   "paragraphs": [
+    [
+     [
+      "옛날 옛적에 깊은 산속에 나무꾼이 살았어요.",
+      "Érase una vez, en lo profundo de las montañas, vivía un leñador."
+     ],
+     [
+      "나무꾼은 늙은 어머니와 둘이서 살았어요.",
+      "El leñador vivía solo con su anciana madre."
+     ],
+     [
+      "나무꾼은 가난했지만 마음이 착했어요.",
+      "El leñador era pobre, pero tenía buen corazón."
+     ]
+    ],
+    [
+     [
+      "어느 날 나무꾼이 산에서 나무를 하고 있었어요.",
+      "Un día, el leñador estaba cortando leña en la montaña."
+     ],
+     [
+      "그때 사슴 한 마리가 급하게 뛰어왔어요.",
+      "En ese momento, un ciervo llegó corriendo a toda prisa."
+     ],
+     [
+      "“살려 주세요! 사냥꾼이 저를 쫓아와요!”",
+      "«¡Sálveme! ¡Un cazador me persigue!»"
+     ],
+     [
+      "나무꾼은 사슴을 나무 뒤에 숨겨 주었어요.",
+      "El leñador escondió al ciervo detrás de un árbol."
+     ]
+    ],
+    [
+     [
+      "곧 사냥꾼이 와서 물었어요.",
+      "Pronto llegó el cazador y preguntó:"
+     ],
+     [
+      "“사슴 못 봤어요?”",
+      "«¿No vio un ciervo?»"
+     ],
+     [
+      "“저쪽으로 갔어요.”",
+      "«Se fue por allá.»"
+     ],
+     [
+      "사냥꾼은 저쪽으로 달려갔어요.",
+      "El cazador se fue corriendo por allá."
+     ]
+    ],
+    [
+     [
+      "사슴이 나무꾼에게 고마워서 말했어요.",
+      "El ciervo, agradecido, le dijo al leñador:"
+     ],
+     [
+      "“산 위에 작은 연못이 있어요.",
+      "«En lo alto de la montaña hay un estanque pequeño."
+     ],
+     [
+      "보름달이 뜨는 밤에 하늘에서 선녀들이 내려와요.",
+      "En las noches de luna llena, las hadas bajan del cielo."
+     ],
+     [
+      "선녀들은 거기에서 목욕을 해요.",
+      "Las hadas se bañan allí."
+     ],
+     [
+      "그때 선녀 옷 하나를 숨기세요.",
+      "Entonces esconda uno de los vestidos de las hadas."
+     ],
+     [
+      "옷이 없으면 그 선녀는 하늘로 못 올라가요.",
+      "Sin su vestido, esa hada no puede subir al cielo."
+     ],
+     [
+      "그 선녀와 결혼하세요.",
+      "Cásese con esa hada."
+     ],
+     [
+      "하지만 아이 셋을 낳기 전에는 옷을 절대 보여 주지 마세요.”",
+      "Pero no le enseñe nunca el vestido antes de que tengan tres hijos.»"
+     ]
+    ],
+    [
+     [
+      "보름달이 뜬 밤에 나무꾼은 연못에 갔어요.",
+      "Una noche de luna llena, el leñador fue al estanque."
+     ],
+     [
+      "정말 아름다운 선녀들이 목욕을 하고 있었어요.",
+      "De verdad, unas hadas hermosísimas se estaban bañando."
+     ],
+     [
+      "나무꾼은 조용히 날개옷 하나를 숨겼어요.",
+      "El leñador escondió en silencio un vestido de plumas."
+     ]
+    ],
+    [
+     [
+      "목욕이 끝나고 선녀들은 날개옷을 입었어요.",
+      "Al terminar el baño, las hadas se pusieron sus vestidos de plumas."
+     ],
+     [
+      "그리고 하늘로 날아 올라갔어요.",
+      "Y subieron volando al cielo."
+     ],
+     [
+      "하지만 막내 선녀는 옷이 없어서 울었어요.",
+      "Pero la hada más joven lloraba porque no tenía su vestido."
+     ],
+     [
+      "나무꾼이 선녀에게 다가가서 말했어요.",
+      "El leñador se acercó al hada y le dijo:"
+     ],
+     [
+      "“울지 마세요. 우리 집에 같이 가요.”",
+      "«No llore. Venga conmigo a mi casa.»"
+     ]
+    ],
+    [
+     [
+      "선녀는 나무꾼과 결혼했어요.",
+      "El hada se casó con el leñador."
+     ],
+     [
+      "몇 년 후에 아이가 둘 태어났어요.",
+      "Unos años después nacieron dos hijos."
+     ],
+     [
+      "가족은 행복하게 살았어요.",
+      "La familia vivía feliz."
+     ],
+     [
+      "하지만 선녀는 가끔 하늘을 보면서 한숨을 쉬었어요.",
+      "Pero a veces el hada miraba el cielo y suspiraba."
+     ]
+    ],
+    [
+     [
+      "어느 날 밤 선녀가 부탁했어요.",
+      "Una noche, el hada le pidió:"
+     ],
+     [
+      "“제 날개옷을 한 번만 보고 싶어요.”",
+      "«Quiero ver mi vestido de plumas solo una vez.»"
+     ],
+     [
+      "나무꾼은 아내가 불쌍했어요.",
+      "El leñador sintió lástima por su esposa."
+     ],
+     [
+      "“아이가 둘이니까 괜찮겠지.”",
+      "«Ya tenemos dos hijos, seguro que no pasa nada.»"
+     ],
+     [
+      "나무꾼은 숨긴 날개옷을 꺼내 주었어요.",
+      "El leñador sacó el vestido de plumas escondido y se lo dio."
+     ]
+    ],
+    [
+     [
+      "선녀는 날개옷을 입었어요.",
+      "El hada se puso el vestido de plumas."
+     ],
+     [
+      "그리고 두 아이를 양팔에 안았어요.",
+      "Y tomó a los dos niños en sus brazos."
+     ],
+     [
+      "선녀는 하늘로 훨훨 날아갔어요.",
+      "El hada se fue volando alto, hacia el cielo."
+     ],
+     [
+      "나무꾼은 하늘을 보면서 울었어요.",
+      "El leñador lloraba mirando al cielo."
+     ]
+    ],
+    [
+     [
+      "며칠 후에 그 사슴이 다시 나타났어요.",
+      "Unos días después, aquel ciervo apareció otra vez."
+     ],
+     [
+      "“이제 선녀들은 연못에 내려오지 않아요.",
+      "«Ahora las hadas ya no bajan al estanque."
+     ],
+     [
+      "대신 하늘에서 두레박을 내려서 물을 길어요.",
+      "En su lugar, bajan un cubo desde el cielo para sacar agua."
+     ],
+     [
+      "그 두레박을 타고 하늘로 올라가세요.”",
+      "Súbase a ese cubo y suba al cielo.»"
+     ]
+    ],
+    [
+     [
+      "나무꾼은 연못에 가서 기다렸어요.",
+      "El leñador fue al estanque y esperó."
+     ],
+     [
+      "정말 하늘에서 커다란 두레박이 내려왔어요.",
+      "De verdad, del cielo bajó un cubo enorme."
+     ],
+     [
+      "나무꾼은 물을 버리고 두레박에 탔어요.",
+      "El leñador tiró el agua y se subió al cubo."
+     ],
+     [
+      "두레박은 하늘 높이 올라갔어요.",
+      "El cubo subió muy alto, hasta el cielo."
+     ]
+    ],
+    [
+     [
+      "하늘나라에서 나무꾼은 아내와 아이들을 만났어요.",
+      "En el reino del cielo, el leñador se encontró con su esposa y sus hijos."
+     ],
+     [
+      "가족은 다시 함께 살게 되었어요.",
+      "La familia volvió a vivir junta."
+     ],
+     [
+      "하지만 나무꾼은 땅에 계신 어머니가 늘 걱정되었어요.",
+      "Pero el leñador siempre se preocupaba por su madre, que estaba en la tierra."
+     ]
+    ],
+    [
+     [
+      "선녀가 하늘의 말을 주면서 말했어요.",
+      "El hada le dio un caballo del cielo y le dijo:"
+     ],
+     [
+      "“이 말을 타고 어머니를 만나고 오세요.",
+      "«Monte este caballo y vaya a ver a su madre."
+     ],
+     [
+      "그런데 절대 말에서 내리면 안 돼요.",
+      "Pero nunca se baje del caballo."
+     ],
+     [
+      "땅에 발이 닿으면 다시 올라올 수 없어요.”",
+      "Si sus pies tocan la tierra, no podrá volver a subir.»"
+     ]
+    ],
+    [
+     [
+      "어머니는 아들을 보고 아주 기뻐했어요.",
+      "La madre se alegró mucho al ver a su hijo."
+     ],
+     [
+      "“네가 좋아하는 호박죽을 끓였다. 먹고 가거라.”",
+      "«Hice la sopa de calabaza que te gusta. Cómela antes de irte.»"
+     ],
+     [
+      "나무꾼은 말 위에서 뜨거운 죽 그릇을 받았어요.",
+      "El leñador recibió el plato de sopa caliente sobre el caballo."
+     ],
+     [
+      "그런데 죽이 말의 등에 쏟아졌어요.",
+      "Pero la sopa se derramó sobre el lomo del caballo."
+     ]
+    ],
+    [
+     [
+      "말은 깜짝 놀라서 뛰었어요.",
+      "El caballo se asustó mucho y saltó."
+     ],
+     [
+      "나무꾼은 땅에 떨어졌어요.",
+      "El leñador cayó a la tierra."
+     ],
+     [
+      "말은 혼자 하늘로 올라가 버렸어요.",
+      "El caballo se fue solo de vuelta al cielo."
+     ],
+     [
+      "나무꾼은 다시는 하늘에 갈 수 없었어요.",
+      "El leñador nunca más pudo ir al cielo."
+     ]
+    ],
+    [
+     [
+      "나무꾼은 매일 하늘을 보면서 울었어요.",
+      "El leñador lloraba todos los días mirando al cielo."
+     ],
+     [
+      "그리고 결국 수탉이 되었어요.",
+      "Y al final se convirtió en un gallo."
+     ],
+     [
+      "그래서 지금도 수탉은 지붕에 올라가서 하늘을 보고 울어요.",
+      "Por eso, aún hoy, el gallo se sube al techo, mira al cielo y canta."
+     ]
+    ]
+   ]
+  }
+ ]
+}
