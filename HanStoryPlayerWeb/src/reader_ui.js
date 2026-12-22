@@ -198,6 +198,13 @@ Object.assign(proto,{
     if(note)note.textContent=!voices.length?'Descarga una voz en Ajustes › Accesibilidad › Contenido leído › Voces.':voiceQualityLabel(best)==='Superior'?'':`La mejor que encuentro es «${voiceQualityLabel(best)}». Si descargas la versión Superior en Ajustes › Accesibilidad › Contenido leído › Voces, aparecerá aquí.`;
     // En iPhone la voz de las páginas web se calla con el modo silencio.
     if(note&&ios)note.textContent=`${note.textContent} Si no se oye nada, quita el modo silencio.`.trim();
+    // En iPhone las voces pueden llegar sin nombre propio: escucha cada una con «Probar».
+    // Los datos que da el navegador, por si hace falta revisarlos.
+    if(note&&ios&&all.some(voice=>all.filter(item=>item.name===voice.name).length>1)){
+      note.textContent='En iPhone el navegador no da el nombre ni la calidad de cada voz: elige una y tócale «Probar» para oírla. Si no se oye nada, quita el modo silencio.';
+      this.root.querySelector('.rd-voice-data')?.remove();
+      note.insertAdjacentHTML('afterend',`<details class="rd-voice-data"><summary>Datos de las voces</summary><small>${all.map((voice,index)=>`${index+1}. ${esc(voice.name)} · ${esc(voice.voiceURI)} · ${esc(voice.lang)}${voice.localService?'':' · en línea'}${voice.default?' · por defecto':''}`).join('<br>')}</small></details>`);
+    }
   },
   rdUtterance(text){
     // Si la voz elegida no suena en este dispositivo, se usa la del idioma.

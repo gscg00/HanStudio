@@ -58,3 +58,10 @@ test('voces con el mismo nombre se distinguen y se guardan por separado', ()=>{
   assert.deepEqual(mac.map(item=>voiceLabel(item,mac)),['Milena · Básica','Milena · Mejorada']);
   assert.equal(voiceLabel(v('Milena','x','ru-RU'),[v('Milena','x','ru-RU')]),'Milena · Básica');
 });
+
+import{voiceChoices}from'../src/voices.js';
+test('iPhone: voces iguales salen como «Voz 1, 2, 3» sin calidad inventada y todas visibles', ()=>{
+  const voices=[1,2,3,4].map(()=>({name:'Thomas',voiceURI:'Thomas',lang:'fr-FR'}));
+  assert.deepEqual(voices.map(item=>voiceLabel(item,voices)),['Voz 1','Voz 2','Voz 3','Voz 4']);
+  assert.equal(voiceChoices('fr',{voices}).length,4);
+});

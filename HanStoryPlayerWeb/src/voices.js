@@ -14,7 +14,9 @@ export function voiceChoices(langCode,{voices,chosen='',basics=2}={}){
   const all=voicesFor(langCode,voices),good=all.filter(voice=>voiceQuality(voice)>0),basic=all.filter(voice=>!voiceQuality(voice)&&!isNoveltyVoice(voice));
   const wanted=speechLangFor(String(langCode).split('-')[0]).toLowerCase();
   basic.sort((a,b)=>Number(b.lang?.toLowerCase().replace('_','-')===wanted)-Number(a.lang?.toLowerCase().replace('_','-')===wanted));
-  const out=[...good,...basic.slice(0,basics)],extra=all.find(voice=>voiceKey(voice,all)===chosen);
+  // Voces repetidas sin datos (iPhone): pueden ser las descargadas, se muestran todas.
+  const twin=voice=>all.filter(item=>item.name===voice.name).length>1;
+  const out=[...good,...basic.filter((voice,index)=>index<basics||twin(voice))],extra=all.find(voice=>voiceKey(voice,all)===chosen);
   return extra&&!out.includes(extra)?[...out,extra]:out;
 }
 // Las voces de un idioma, de mejor a peor.
@@ -91,6 +93,7 @@ export function voiceLabel(voice,voices=[]){
   let label=parts.join(' · ');
   // Si aun así se repite, numerarlas.
   const same=twins.filter(item=>{const a=uriName(item.voiceURI);return(a&&a.toLowerCase()!==name.toLowerCase()?a:name)===parts[0]&&item.lang===voice.lang&&voiceQualityLabel(item)===quality;});
-  if(same.length>1)label+=` · ${same.indexOf(voice)+1}`;
+  // Sin nada que las distinga (iPhone): no inventar nombre ni calidad, solo numerarlas.
+  if(same.length>1)return[`Voz ${same.indexOf(voice)+1}`,...parts.slice(1,-1)].join(' · ');
   return label;
 }
